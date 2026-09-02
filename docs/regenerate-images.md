@@ -1,0 +1,56 @@
+# Regenerating the images
+
+Everything in `docs/` except the architecture diagram is made with `kicad-cli` from the
+board files, so after a layout change I can rebuild it instead of taking new
+screenshots.
+
+On Windows `kicad-cli` is here:
+
+    "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"
+
+Run everything from the repo root. `$N` is `power` or `carrier` and `$B` is the matching
+project folder under `hardware/`.
+
+## 3D renders
+
+    kicad-cli pcb render -o docs/$N-iso.png --quality high --perspective \
+      --rotate '-30,0,-35' --zoom 0.9 --width 1800 --height 1350 \
+      --background transparent hardware/$B/$B.kicad_pcb
+
+    kicad-cli pcb render -o docs/$N-top.png --side top --quality high \
+      --width 1800 --height 1350 --background transparent \
+      hardware/$B/$B.kicad_pcb
+
+The backgrounds are transparent so the images look right in both GitHub's light and dark
+themes.
+
+## Copper layers
+
+One SVG per layer, with the board outline included for reference:
+
+    for lp in "F.Cu:f-cu" "In1.Cu:in1-cu" "In2.Cu:in2-cu" "B.Cu:b-cu"; do
+      L="${lp%%:*}"; S="${lp##*:}"
+      kicad-cli pcb export svg -o "docs/$N-layer-$S.svg" --mode-single \
+        --layers "$L,Edge.Cuts" --exclude-drawing-sheet --page-size-mode 2 \
+        --check-zones hardware/$B/$B.kicad_pcb
+    done
+
+Then darken the board outline. KiCad plots `Edge.Cuts` as `#D0D2CD`, which disappears on
+a white page:
+
+    sed -i 's/#D0D2CD/#555555/g' docs/*-layer-*.svg
+
+I left the silkscreen out because KiCad plots it as `#F2EDA1`, which is basically
+invisible on GitHub's light background. `B.Cu` is not mirrored, so all the layers line
+up with each other.
+
+## Notes
+
+- `--check-zones` refills the pours before plotting, so the layer images always match
+  the current zone settings.
+- Close the KiCad PCB editor first. `kicad-cli` reads the file from disk, and an open
+  editor can overwrite the board file when it saves.
+- Every file shows up as modified after regenerating, even if nothing changed. The
+  raytraced PNGs differ by a few hundred bytes between runs and the SVGs have a
+  timestamp in them, so `git status` can't tell whether anything really changed. Diff
+  the drawing elements instead.
