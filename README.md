@@ -47,13 +47,25 @@ Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
 discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
 MATLAB.
 
+I've also started a rev 2 of the carrier board. It drops the Nucleo-G474RE and puts a
+bare STM32G474RET6 (LQFP-64) directly on the board. The IMU, CAN transceiver, 3.3 V
+LDO, roll encoder input and the 2×5 ribbon to the power board all carry over. The board
+now has to provide what the Nucleo used to: an 8 MHz crystal for the HSE, an STDC14
+connector for programming and debug with an ST-LINK, and a 2×8 header that breaks out
+spare GPIO plus 3.3 V and 5 V. Without the Nucleo the board shrinks from
+101.6 × 92.9 mm to 50 × 50 mm, and it's still 4-layer. Layout and routing are nearly
+finished. The renders and layer plots under [Hardware](#hardware) are still rev 1.
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `hardware/two_axis_balancing_carrier/` | Carrier board KiCad project |
+| `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 KiCad project (Nucleo-G474RE) |
+| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/` | Carrier board rev 2 KiCad project (bare STM32G474) |
+| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/bom/` | Interactive BOM for rev 2 (`ibom.html`) |
 | `hardware/two_axis_balancing_power/` | Power board KiCad project |
 | `docs/` | Architecture diagram, board renders, layer plots |
+| `docs/regenerate-images.md` | How to regenerate the renders and layer plots |
 
 ## Hardware
 
