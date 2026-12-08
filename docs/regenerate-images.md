@@ -2,8 +2,8 @@
 
 The board renders and layer plots in `docs/` are generated from the board files with
 `kicad-cli`, so they can be rebuilt after a layout change instead of re-screenshotted.
-The architecture diagram is drawn by hand, and `robot-iso.png` comes from the
-mechanical model (see the end of this page).
+The architecture diagram is drawn by hand, and `robot-iso.png` and `robot-back.png`
+come from the mechanical model (see the end of this page).
 
 On Windows the binary is at:
 
@@ -53,7 +53,8 @@ lines up with every other one.
 
 ## Robot render
 
-`docs/robot-iso.png` is a view of the assembly in `mechanical/out/robot_v2.step`,
+`docs/robot-iso.png` (isometric from the back) and `docs/robot-back.png` (the back,
+seen from slightly above) are views of the assembly in `mechanical/out/robot_v2.step`,
 exported from the CAD model.
 
 ## Notes
