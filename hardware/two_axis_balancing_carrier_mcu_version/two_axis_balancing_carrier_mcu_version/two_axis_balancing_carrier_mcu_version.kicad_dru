@@ -5,3 +5,8 @@
 (rule "IMU pad-to-pad"
 	(condition "A.memberOfFootprint('U2') && B.memberOfFootprint('U2')")
 	(constraint clearance (min 0.15mm)))
+
+# Signal vias of 0.45 mm pad / 0.2 mm hole are used on purpose in the tight fan-out around the MCU
+# (annular ring 0.125 mm). Board Setup keeps 0.5 mm as the general minimum; this allows the smaller size.
+(rule "Small vias allowed"
+	(constraint via_diameter (min 0.45mm)))

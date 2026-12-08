@@ -885,6 +885,164 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -6642,6 +6800,16 @@
 	)
 	(wire
 		(pts
+			(xy 350.52 214.63) (xy 340.36 214.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "855a371d-c962-4e77-a909-3f9319a191b8")
+	)
+	(wire
+		(pts
 			(xy 350.52 196.85) (xy 340.36 196.85)
 		)
 		(stroke
@@ -7012,6 +7180,16 @@
 	)
 	(wire
 		(pts
+			(xy 351.79 229.87) (xy 341.63 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4de0d61-89fb-4705-aba2-fe89162dd168")
+	)
+	(wire
+		(pts
 			(xy 147.32 168.91) (xy 158.75 168.91)
 		)
 		(stroke
@@ -7100,7 +7278,17 @@
 		)
 		(uuid "029d9062-e9c6-4cd3-8f50-d5f308de27d2")
 	)
-	(label "AIN1"
+	(label "PB5"
+		(at 351.79 232.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0538f7f3-9843-4308-8eaf-13aa751d525f")
+	)
+	(label "MOTOR_DIR"
 		(at 59.69 48.26 0)
 		(effects
 			(font
@@ -7120,7 +7308,7 @@
 		)
 		(uuid "08834647-ecd7-4e41-96a4-f15b0138b072")
 	)
-	(label "AIN2"
+	(label "MOTOR_ISENSE"
 		(at 208.28 242.57 0)
 		(effects
 			(font
@@ -7130,7 +7318,7 @@
 		)
 		(uuid "0994d306-c46f-434c-827b-27b132e736a1")
 	)
-	(label "AIN1"
+	(label "MOTOR_DIR"
 		(at 208.28 240.03 0)
 		(effects
 			(font
@@ -7160,7 +7348,7 @@
 		)
 		(uuid "1291332e-5afe-44c1-84cd-7cd69b2f2e5d")
 	)
-	(label "PWMA"
+	(label "MOTOR_PWM"
 		(at 172.72 186.69 180)
 		(effects
 			(font
@@ -7190,7 +7378,7 @@
 		)
 		(uuid "16d62dfa-5286-407c-97d1-3d8bdd686752")
 	)
-	(label "STBY"
+	(label "MOTOR_NSLEEP"
 		(at 46.99 45.72 180)
 		(effects
 			(font
@@ -7261,12 +7449,12 @@
 		(uuid "2be12377-470f-432f-aa2b-14715afcf451")
 	)
 	(label "PC12"
-		(at 350.52 214.63 180)
+		(at 363.22 214.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "331c99ee-9d3d-46bb-9d10-30c9f37221ad")
 	)
@@ -7480,7 +7668,7 @@
 		)
 		(uuid "6745427a-bb84-4356-b21e-7037d5526e86")
 	)
-	(label "STBY"
+	(label "MOTOR_NSLEEP"
 		(at 208.28 245.11 0)
 		(effects
 			(font
@@ -7590,7 +7778,7 @@
 		)
 		(uuid "8a397d32-1c8d-4f0b-91eb-02ce59b21c5c")
 	)
-	(label "PWMA"
+	(label "MOTOR_PWM"
 		(at 46.99 50.8 180)
 		(effects
 			(font
@@ -7800,7 +7988,7 @@
 		)
 		(uuid "b804d2b3-e98b-456c-8135-8f6bc6fd7420")
 	)
-	(label "+3.3V"
+	(label "GND"
 		(at 59.69 45.72 0)
 		(effects
 			(font
@@ -7849,16 +8037,6 @@
 			(justify left bottom)
 		)
 		(uuid "c07616aa-0707-4290-a6a3-0ff60eeb726c")
-	)
-	(label "PB5"
-		(at 363.22 214.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c1393594-f84d-4170-8fbc-829f0ad29cb6")
 	)
 	(label "ENC_B_PR"
 		(at 208.28 224.79 0)
@@ -8010,7 +8188,7 @@
 		)
 		(uuid "f98888c2-f5a9-4d31-978a-884145174021")
 	)
-	(label "AIN2"
+	(label "MOTOR_ISENSE"
 		(at 46.99 48.26 180)
 		(effects
 			(font
@@ -8116,6 +8294,85 @@
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
 					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 341.63 229.87 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "063461f5-f19e-4544-bec9-65fae5a6ff78")
+		(property "Reference" "#PWR050"
+			(at 341.63 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 341.63 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 341.63 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 341.63 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 341.63 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3c0e516-3702-4383-9a85-63bf94baab54")
+		)
+		(instances
+			(project "two_axis_balancing_carrier_mcu_version"
+				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -9475,6 +9732,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 356.87 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "375ec3cd-2bd0-40a0-8e75-ec76855743a6")
+		(property "Reference" "J6"
+			(at 356.87 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LIMIT_SW"
+			(at 356.87 227.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 356.87 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 356.87 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 356.87 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cca0aecd-7d9c-4b4f-a110-6a46277242a5")
+		)
+		(pin "2"
+			(uuid "d83de424-bb8e-42e9-8389-37f90ab17023")
+		)
+		(instances
+			(project "two_axis_balancing_carrier_mcu_version"
+				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 49.53 190.5 90)
 		(unit 1)
@@ -10254,6 +10590,85 @@
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
 					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 214.63 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4e9939fc-773b-4d8a-a642-9563cfbd7147")
+		(property "Reference" "#PWR049"
+			(at 340.36 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3cc7e3a5-fc24-490c-ad42-601450201239")
+		)
+		(instances
+			(project "two_axis_balancing_carrier_mcu_version"
+				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
