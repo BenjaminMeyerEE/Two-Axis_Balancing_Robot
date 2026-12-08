@@ -1,19 +1,24 @@
 # Two-Axis Balancing Robot
 
-A robot that balances in pitch and roll. The two axes use different hardware: pitch
-runs a brushless motor through a VESC over CAN, roll runs a brushed motor through an
+A one-wheeled robot that balances in pitch and roll. The two axes use different
+hardware: pitch drives the wheel with a brushless motor through a VESC over CAN, roll
+slides a steel mass sideways along a linear rail with a brushed gearmotor through an
 H-bridge on a custom power board. Both close around an STM32G474 and an ICM-42688-P
-IMU on a custom carrier board. Two custom 4-layer boards, designed in KiCad.
+IMU on a custom carrier board. Two custom 4-layer boards, designed in KiCad, and a
+3D-printed frame.
 
 ![Electrical architecture](docs/electrical-architecture.drawio.png)
 
 <!-- TODO
-     - mechanical: CAD screenshots once the design is finished
+     - the architecture diagram above still shows the rev 1 (Nucleo) carrier board and a
+       TLE5012 encoder board; redraw it with the rev 2 board and the AS5047P
      - the Simulink model and the LQR weight-selection model, once cleaned up
-     - fp-lib-table on both boards points at C:/Users/brmey/Downloads, so footprint
+     - fp-lib-table on both boards points at C:/Users/brmey/Downloads (ICM-42688-P on the
+       carrier; RPL-1.0-R and the 470 uF capacitor on the power board), so those footprint
        libraries won't resolve on another machine
-     - the carrier render uses a Nucleo-64 F401 STEP as a stand-in; same form factor
-       as the G474RE but the silkscreen says F411 if you look closely
+     - the ICM-42688-P footprint has no 3D model, so the IMU shows as bare pads in the
+       carrier renders
+     - carrier board: test point pads are in the schematic but not on the board yet
      images are generated, see docs/regenerate-images.md
 -->
 
@@ -21,21 +26,21 @@ IMU on a custom carrier board. Two custom 4-layer boards, designed in KiCad.
 
 | Parameter | Value |
 |---|---|
-| Axes | Pitch and roll, separate drive hardware |
-| Controller | STM32G474RET6 (Nucleo-G474RE on the carrier board) |
-| IMU | ICM-42688-P over SPI, both interrupt lines broken out |
-| Pitch drive | Brushless motor via VESC, commanded over CAN |
-| Pitch feedback | TLE5012 magnetic encoder, SPI to the VESC |
-| Roll drive | Brushed motor via TB6612FNG dual H-bridge |
-| Roll feedback | Quadrature encoder into the carrier board |
-| Battery | 3S LiPo, 11.1 V nominal |
-| Carrier board | 101.6 × 92.9 mm, 4-layer |
+| Layout | One wheel; pitch balanced by the wheel, roll by a sliding mass |
+| Controller | STM32G474RET6 (LQFP-64), directly on the carrier board |
+| IMU | ICM-42688-P over SPI, both interrupt lines connected |
+| Pitch drive | SunnySky X2216 brushless motor via a Flipsky Mini FSESC4.20 (VESC), commanded over CAN |
+| Pitch feedback | AS5047P magnetic encoder, SPI to the VESC |
+| Roll drive | Pololu 25D brushed gearmotor moving a 342 g steel mass along an MGN9 rail by belt, via a DRV8874 H-bridge (current sense and current limit built in) |
+| Roll feedback | Quadrature encoder on the gearmotor into the carrier board, plus a limit switch |
+| Battery | 3S LiPo, 11.1 V nominal, 2200 mAh |
+| Carrier board | 50 × 50 mm, 4-layer |
 | Power board | 50.0 × 42.9 mm, 4-layer |
 
 ## Status
 
-Both custom PCBs are designed and the electrical architecture is laid out. Mechanical
-design is partly finished.
+Both custom PCBs are laid out and routed. The mechanical design is modelled in CAD
+and not built yet.
 
 I simulated the pitch axis in Simulink first, and that's what pushed me away from PID
 and toward LQR. Wheel position and tilt are coupled through the dynamics, so tuning
@@ -47,23 +52,22 @@ Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
 discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
 MATLAB.
 
-I've also started a rev 2 of the carrier board. It drops the Nucleo-G474RE and puts a
-bare STM32G474RET6 (LQFP-64) directly on the board. The IMU, CAN transceiver, 3.3 V
-LDO, roll encoder input and the 2×5 ribbon to the power board all carry over. The board
-now has to provide what the Nucleo used to: an 8 MHz crystal for the HSE, an STDC14
-connector for programming and debug with an ST-LINK, and a 2×8 header that breaks out
-spare GPIO plus 3.3 V and 5 V. Without the Nucleo the board shrinks from
-101.6 × 92.9 mm to 50 × 50 mm, and it's still 4-layer. Layout and routing are nearly
-finished. The renders and layer plots under [Hardware](#hardware) are still rev 1.
+The carrier board is on rev 2. Rev 1 carried a Nucleo-G474RE; rev 2 drops it and puts
+a bare STM32G474RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
+50 × 50 mm. The rev 1 project is kept in the repository for reference. The power board
+was reworked at the same time: the roll motor driver changed from a TB6612FNG to a
+DRV8874, which adds a current reading and a built-in current limit.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 KiCad project (Nucleo-G474RE) |
-| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/` | Carrier board rev 2 KiCad project (bare STM32G474) |
-| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/bom/` | Interactive BOM for rev 2 (`ibom.html`) |
+| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/` | Carrier board KiCad project (rev 2, bare STM32G474) |
+| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/bom/` | Interactive BOM for the carrier board (`ibom.html`) |
 | `hardware/two_axis_balancing_power/` | Power board KiCad project |
+| `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
+| `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded |
+| `mechanical/` | Assembly STEP, printable STLs, parts list and printing notes |
 | `docs/` | Architecture diagram, board renders, layer plots |
 | `docs/regenerate-images.md` | How to regenerate the renders and layer plots |
 
@@ -74,21 +78,40 @@ unmirrored, so features line up between layers.
 
 ### Carrier board
 
-101.6 × 92.9 mm. Holds the Nucleo-G474RE and everything the control loop reads.
+50 × 50 mm. Holds the STM32G474RET6 and everything the control loop reads.
 
 | | |
 |---|---|
 | ![Carrier board](docs/carrier-iso.png) | ![Carrier board, top](docs/carrier-top.png) |
 
-The ICM-42688-P is on SPI (`CS`, `SCLK`, `SDI`, `SDO`) with `INT1` and `INT2` brought
-out, so the loop can run off data-ready rather than polling. An SN65HVD230 with 120 Ω
-termination puts the board on the CAN bus to the VESC. A MIC5219-3.3 makes the 3.3 V
-rail from the 5 V coming off the power board.
+The MCU runs from an 8 MHz crystal and is programmed and debugged through an STDC14
+connector (SWD, SWO, reset and the ST-LINK's virtual COM port). A MIC5219-3.3 makes
+the 3.3 V rail from the 5 V coming off the power board, with ferrite-bead filtered
+supplies for the analog pins.
 
-Roll encoder channels come in here on `ENC_A` / `ENC_B`. Motor commands (`AIN1`,
-`AIN2`, `PWMA`, `STBY`) and the battery signals go back to the power board over a 2×5
-IDC ribbon. There are 13 test points, and the SPI, UART, encoder and rail pads are all
-labelled on the silkscreen for bring-up.
+The ICM-42688-P is on SPI (`CS`, `SCLK`, `SDI`, `SDO`) with `INT1` and `INT2`
+connected, so the loop can run off data-ready rather than polling. An SN65HVD230 with
+120 Ω termination puts the board on the CAN bus to the VESC.
+
+Roll encoder channels come in on `ENC_A` / `ENC_B`, each through a 10 kΩ / 100 pF
+filter, and a limit switch on the slider comes in on its own connector. Motor commands
+(`MOTOR_PWM`, `MOTOR_DIR`, `MOTOR_NSLEEP`), the motor current reading (`MOTOR_ISENSE`)
+and the battery signals travel to and from the power board over a 2×5 IDC ribbon. A
+2×8 header breaks out eleven spare GPIO with 3.3 V, 5 V and ground. There are two
+status LEDs, heartbeat and fault.
+
+| Function | MCU pins |
+|---|---|
+| IMU SPI | `PA5` SCLK, `PA6` SDO, `PA7` SDI, `PB12` CS |
+| IMU interrupts | `PA1` INT1, `PC2` INT2 |
+| CAN | `PA11` RX, `PA12` TX |
+| Roll encoder | `PB6` A, `PB7` B |
+| Limit switch | `PB5` |
+| Roll motor | `PC0` PWM, `PB13` DIR, `PB15` NSLEEP, `PB14` ISENSE (analog) |
+| Battery | `PA0` BAT_LEV (analog), `PC3` BAT_LOW |
+| LEDs | `PC6` heartbeat, `PA8` fault |
+| Debug | `PA13` SWDIO, `PA14` SWCLK, `PB3` SWO, `PA2` / `PA3` UART |
+| Spare, on the 2×8 header | `PA9`, `PA10`, `PB10`, `PB11`, `PC4`, `PC5`, `PC8`, `PC9`, `PC10`, `PC11`, `PC12` |
 
 | `F.Cu` | `In1.Cu` |
 |---|---|
@@ -106,14 +129,21 @@ labelled on the silkscreen for bring-up.
 |---|---|
 | ![Power board](docs/power-iso.png) | ![Power board, top](docs/power-top.png) |
 
-Battery comes in on an XT60, behind a 3 A fuse, an AO3401A P-channel MOSFET for
-reverse polarity, and a 10 V zener. An RPL-1.0-R module makes the 5 V rail and reports
-`Buck_PG` back to the MCU. A TB6612FNG dual H-bridge drives the roll motor on
-`MOTOR_P` / `MOTOR_N`.
+Battery comes in on an XT60, behind a 3 A resettable fuse, an AO3401A P-channel MOSFET
+for reverse polarity, and a 10 V zener protecting its gate. An RPL-1.0-R module makes
+the 5 V rail; its power-good output is on a test point. A DRV8874 H-bridge drives the
+roll motor on `MOTOR_P` / `MOTOR_N`, in phase/enable mode: `MOTOR_PWM` is the PWM (EN),
+`MOTOR_DIR` the direction (PH) and `MOTOR_NSLEEP` the wake line (nSLEEP, high to run).
+`MOTOR_ISENSE` carries the driver's current output (IPROPI, 1.23 V per amp across
+2.7 kΩ) back to the MCU, and the driver limits the motor current to 2.4 A by itself.
 
 Battery monitoring is done on this board rather than in firmware. A divider gives
-`BAT_LEV`, an LM393 compares it against `BAT_REF`, and `BAT_LOW` goes back to the
-carrier board. The MCU sees both the raw level and a latched low flag.
+`BAT_LEV` (0.175 × VBAT, so 2.2 V at a full 12.6 V), and an LM393 compares it against
+a reference taken from the 5 V rail. `BAT_LOW` goes high when the battery falls below
+about 10.4 V and clears again above about 10.7 V, and an LED on the board lights while
+it is low. The MCU sees both the raw level and the low flag.
+
+Nine test pads bring out the rails and the signals for bring-up.
 
 | `F.Cu` | `In1.Cu` |
 |---|---|
@@ -130,11 +160,38 @@ carrier board. The MCU sees both the raw level and a latched low flag.
 | Power | `J1` | XT60 | 3S battery in |
 | Power | `J3` | JST XH, 2-pin | Roll motor out (`MOTOR_P` / `MOTOR_N`) |
 | Power | `J2` | IDC 2×5 | To the carrier board |
-| Carrier | `J5` | IDC 2×5 | To the power board |
-| Carrier | `J2` | JST XH, 4-pin | Roll encoder (`ENC_A`, `ENC_B`, 5 V, GND) |
-| Carrier | `J1` | JST GH, 3-pin | CAN to the VESC (`CANH`, `CANL`, GND) |
+| Carrier | `J2` | IDC 2×5 | To the power board |
+| Carrier | `J3` | JST XH, 4-pin | Roll encoder (5 V, GND, `ENC_A`, `ENC_B`) |
+| Carrier | `J6` | JST XH, 2-pin | Slider limit switch (GND, `PB5`) |
+| Carrier | `J1` | JST GH, 4-pin | CAN to the VESC (`CANH`, `CANL`, GND; pin 4 unused) |
+| Carrier | `J4` | STDC14 | Programming and debug with an ST-LINK |
+| Carrier | `J5` | Pin header 2×8 | Spare GPIO, 3.3 V, 5 V, GND |
 
-The 2×5 ribbon is the only link between the two boards. It carries the 5 V rail and
-ground, the four TB6612FNG control lines (`AIN1`, `AIN2`, `PWMA`, `STBY`) and the two
-battery monitoring signals (`BAT_LEV`, `BAT_LOW`). VBAT never reaches the carrier
-board, which only ever sees 5 V.
+The 2×5 ribbon is the only link between the two boards, wired pin for pin. VBAT never
+reaches the carrier board, which only ever sees 5 V.
+
+| Pin | Signal | Pin | Signal |
+|---|---|---|---|
+| 1 | 5 V | 2 | GND |
+| 3 | `BAT_LEV` | 4 | `BAT_LOW` |
+| 5 | `MOTOR_NSLEEP` | 6 | GND |
+| 7 | `MOTOR_ISENSE` | 8 | `MOTOR_DIR` |
+| 9 | `MOTOR_PWM` | 10 | GND |
+
+## Mechanical
+
+![Robot assembly](docs/robot-iso.png)
+
+The frame is 3D-printed: square posts and rails in PLA-CF joined by corner junctions,
+with the mechanism parts in PETG and a TPU tyre. The wheel sits in the middle on the
+brushless motor, with an outboard bearing and the magnetic encoder on the far side. The
+roll mass rides on an MGN9H carriage above the wheel, pulled along a 200 mm rail by a
+GT2 belt from the gearmotor. The two boards sit on the top deck, and the battery and
+VESC on the shelf below.
+
+| File | Contents |
+|---|---|
+| `mechanical/out/robot_v2.step` | The full assembly |
+| `mechanical/out/stl_v2/` | One STL per printed part |
+| `mechanical/BOM.md` | Parts to buy, fasteners, and where each vendor model came from |
+| `mechanical/PRINTING.md` | Materials, print orientation and assembly order |
