@@ -162,7 +162,7 @@ Nine test pads bring out the rails and the signals for bring-up.
 | Carrier | `J2` | IDC 2×5 | To the power board |
 | Carrier | `J3` | JST XH, 4-pin | Roll encoder (5 V, GND, `ENC_A`, `ENC_B`) |
 | Carrier | `J6` | JST XH, 2-pin | Slider limit switch (GND, `PB5`) |
-| Carrier | `J1` | JST GH, 4-pin | CAN to the VESC (`CANH`, `CANL`, GND, pin 4 unused) |
+| Carrier | `J1` | JST XH, 4-pin | CAN to the VESC (`CANH`, `CANL`, GND, pin 4 unused) |
 | Carrier | `J4` | STDC14 | Programming and debug with an ST-LINK |
 | Carrier | `J5` | Pin header 2×8 | Spare GPIO, 3.3 V, 5 V, GND |
 
@@ -179,7 +179,9 @@ never reaches the carrier board. It only sees 5 V.
 
 ## Mechanical
 
-![Robot assembly](docs/robot-iso.png)
+| | |
+|---|---|
+| ![Robot assembly, from the back](docs/robot-iso.png) | ![Robot assembly, back view from above](docs/robot-back.png) |
 
 The frame is 3D printed. The square posts and rails are PLA-CF and are joined by corner
 junctions. The mechanism parts are PETG and the tire is TPU. The wheel sits in the
