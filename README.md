@@ -16,8 +16,6 @@ IMU on a custom carrier board. Two custom 4-layer boards, designed in KiCad, and
      - fp-lib-table on both boards points at C:/Users/brmey/Downloads (ICM-42688-P on the
        carrier; RPL-1.0-R and the 470 uF capacitor on the power board), so those footprint
        libraries won't resolve on another machine
-     - the ICM-42688-P footprint has no 3D model, so the IMU shows as bare pads in the
-       carrier renders
      - carrier board: test point pads are in the schematic but not on the board yet
      images are generated, see docs/regenerate-images.md
 -->
