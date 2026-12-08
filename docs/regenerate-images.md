@@ -31,16 +31,6 @@ The carrier images are of rev 2 (bare STM32G474). The rev 1 board under
 Transparent backgrounds are deliberate. They read correctly on both GitHub's light
 and dark themes.
 
-Both boards have a black solder mask set in their stackup (Board Setup > Physical
-Stackup), and that is what the 3D viewer and the exported STEP models show. The renders
-here are green instead, so they are made from a temporary copy of each project with the
-mask colour changed, leaving the real board files alone:
-
-    cp -r hardware/<project folder> /tmp/render-copy
-    sed -i 's/(color "#101012F5")/(color "Green")/' /tmp/render-copy/*.kicad_pcb
-
-Then run the two commands above with `$B` pointing at the board in the copy.
-
 ## Copper layers
 
 One SVG per layer, with the board outline for reference:
