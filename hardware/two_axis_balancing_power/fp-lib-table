@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "RCL-1") (type "KiCad") (uri "C:/Users/brmey/Downloads/RPL_1_0_R/KiCADv6/footprints.pretty") (options "") (descr ""))
 	(lib (name "470uF SMD") (type "KiCad") (uri "C:/Users/brmey/Downloads/UWT1E471MNL1GS/KiCADv6/footprints.pretty") (options "") (descr ""))
+	(lib (name "DRV8874") (type "KiCad") (uri "${KIPRJMOD}/lib/DRV8874.pretty") (options "") (descr "TI DRV8874PWP H-bridge driver: footprint for the PWP0016J package"))
 )

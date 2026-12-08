@@ -1,0 +1,8 @@
+(version 1)
+
+# The RPL-1.0-R buck module (U1) has a land pattern with 0.17 to 0.20 mm gaps between
+# its own pads and the tracks that leave them. The board's general clearance stays at
+# 0.2 mm; only copper belonging to, or meeting, U1 is allowed down to 0.15 mm.
+(rule "RPL-1.0 buck module land pattern"
+	(condition "(A.memberOfFootprint('U1') || B.memberOfFootprint('U1')) && A.Type != 'Zone' && B.Type != 'Zone'")
+	(constraint clearance (min 0.15mm)))
