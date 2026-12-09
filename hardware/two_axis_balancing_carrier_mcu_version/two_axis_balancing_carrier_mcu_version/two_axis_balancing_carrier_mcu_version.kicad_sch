@@ -6700,6 +6700,16 @@
 	)
 	(wire
 		(pts
+			(xy 368.3 34.29) (xy 361.95 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "611f56d0-0ddb-4e16-94a5-9cd4e1c35734")
+	)
+	(wire
+		(pts
 			(xy 64.77 80.01) (xy 62.23 80.01)
 		)
 		(stroke
@@ -6750,7 +6760,7 @@
 	)
 	(wire
 		(pts
-			(xy 372.11 34.29) (xy 361.95 34.29)
+			(xy 378.46 34.29) (xy 375.92 34.29)
 		)
 		(stroke
 			(width 0)
@@ -15885,6 +15895,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 372.11 34.29 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "e062eba3-d408-4bd4-b6bb-1b11eacc4e28")
+		(property "Reference" "R8"
+			(at 372.11 27.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 372.11 30.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 372.364 33.274 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 372.11 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 372.11 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a45d78e4-0bee-4a87-88a1-d6c3366928d6")
+		)
+		(pin "2"
+			(uuid "146731a9-7cd9-4307-93d1-592ea8fb5147")
+		)
+		(instances
+			(project "two_axis_balancing_carrier_mcu_version"
+				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 128.27 152.4 0)
 		(unit 1)
@@ -16436,7 +16526,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 372.11 34.29 0)
+		(at 378.46 34.29 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -16448,7 +16538,7 @@
 		(fields_autoplaced yes)
 		(uuid "f37c89dc-8c61-47a8-80e8-315cbf557d6c")
 		(property "Reference" "#PWR03"
-			(at 372.11 40.64 0)
+			(at 378.46 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16459,7 +16549,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 374.65 35.5599 0)
+			(at 381 35.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16470,7 +16560,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 372.11 34.29 0)
+			(at 378.46 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16481,7 +16571,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 372.11 34.29 0)
+			(at 378.46 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16492,7 +16582,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 372.11 34.29 0)
+			(at 378.46 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
