@@ -65,7 +65,8 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `hardware/two_axis_balancing_power/` | Power board KiCad project |
 | `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
 | `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded |
-| `mechanical/` | Assembly STEP, printable STLs, parts list and printing notes |
+| `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
+| `BOM.md`, `BOM-digikey.csv`, `BOM-lcsc.csv` | Bill of materials: every part, where to order it, prices and shipping |
 | `docs/` | Architecture diagram, board renders, layer plots |
 | `docs/regenerate-images.md` | How to regenerate the renders and layer plots |
 
@@ -141,7 +142,7 @@ a reference taken from the 5 V rail. `BAT_LOW` goes high when the battery falls 
 about 10.4 V and clears again above about 10.7 V, and an LED on the board lights while
 it is low. The MCU sees both the raw level and the low flag.
 
-Nine test pads bring out the rails and the signals for bring-up.
+Nine test pads bring out the rails and the signals for bring-up, each labelled with its signal on the silkscreen.
 
 | `F.Cu` | `In1.Cu` |
 |---|---|
@@ -193,5 +194,5 @@ VESC on the shelf below.
 |---|---|
 | `mechanical/out/robot_v2.step` | The full assembly |
 | `mechanical/out/stl_v2/` | One STL per printed part |
-| `mechanical/BOM.md` | Parts to buy, fasteners, and where each vendor model came from |
+| `mechanical/BOM.md` | The mechanical parts, the fasteners, and where each vendor model came from |
 | `mechanical/PRINTING.md` | Materials, print orientation and assembly order |

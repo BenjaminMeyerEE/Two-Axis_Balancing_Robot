@@ -32,7 +32,7 @@ PETG is used where a part is clamped, flexes or sits near a motor; PLA-CF is bri
 | Axle plate, motor side | 1 | Flat on its large face, counterbores up | None |
 | Axle plate, outboard | 1 | Flat on its large face | None |
 | Hub | 1 | Axis vertical, motor side down | Under the web only (inside the cup) |
-| Tyre (TPU), `tyre_50_R85` | 1 | Axis vertical | None |
+| Tyre (TPU), `tyre_50_R102` | 1 | Axis vertical | None |
 | Magnet cap | 1 | Magnet pocket up | None |
 | Encoder bracket | 1 | Outer face down, legs up | None |
 | Rail beam | 1 | Flat, countersinks up | None |
@@ -43,7 +43,7 @@ PETG is used where a part is clamped, flexes or sits near a motor; PLA-CF is bri
 | Belt clamp | 1 | Flat, nut pockets up | None |
 | Steel strap | 1 | Flat | None |
 
-Spare tyres with 78 mm and 92 mm crown radius are exported as well; they fit the same hub.
+The tyre in the assembly has a 102 mm crown radius. That is just under the height of the centre of mass (about 109 mm), so the robot still falls over sideways on its own, but slowly: a time constant of about 0.5 s. The earlier 85 mm tyre (`tyre_50_R85`, about 0.3 s) is exported as well, along with 78 mm and 92 mm ones; they all fit the same hub. A crown radius above about 109 mm would make roll stable on its own.
 
 The four top junctions are the same two shapes as the bottom ones, turned over: a top-front-right junction is a hand B part, top-front-left is hand A, and so on diagonally. The top long rails are the bottom ones turned upside down.
 
