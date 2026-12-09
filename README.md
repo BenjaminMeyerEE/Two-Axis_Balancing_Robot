@@ -10,8 +10,6 @@ the frame is 3D printed.
 ![Electrical architecture](docs/electrical-architecture.drawio.png)
 
 <!-- TODO
-     - the architecture diagram above still shows the rev 1 (Nucleo) carrier board and a
-       TLE5012 encoder board. Redraw it with the rev 2 board and the AS5047P
      - the Simulink model and the LQR weight-selection model, once cleaned up
      - fp-lib-table on both boards points at C:/Users/brmey/Downloads (ICM-42688-P on the
        carrier, RPL-1.0-R and the 470 uF capacitor on the power board), so those footprint
