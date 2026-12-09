@@ -32,7 +32,7 @@ I used PETG for anything that gets clamped, flexes or sits next to a motor. PLA-
 | Axle plate, motor side | 1 | Flat on its large face, counterbores up | None |
 | Axle plate, outboard | 1 | Flat on its large face | None |
 | Hub | 1 | Axis vertical, motor side down | Under the web only (inside the cup) |
-| Tire (TPU), `tyre_50_R85` | 1 | Axis vertical | None |
+| Tire (TPU), `tyre_50_R102` | 1 | Axis vertical | None |
 | Magnet cap | 1 | Magnet pocket up | None |
 | Encoder bracket | 1 | Outer face down, legs up | None |
 | Rail beam | 1 | Flat, countersinks up | None |
@@ -43,7 +43,7 @@ I used PETG for anything that gets clamped, flexes or sits next to a motor. PLA-
 | Belt clamp | 1 | Flat, nut pockets up | None |
 | Steel strap | 1 | Flat | None |
 
-I also exported tires with 78 mm and 92 mm crown radius. They fit the same hub.
+The tire in the assembly has a 102 mm crown radius. The center of mass is about 109 mm up, so with this tire the robot still tips over sideways on its own, just slowly (a time constant of about 0.5 s). I also exported the earlier 85 mm tire (`tyre_50_R85`, about 0.3 s) and 78 mm and 92 mm ones. They all fit the same hub. Anything above about 109 mm would make roll stable on its own.
 
 The four top junctions are the same two parts as the bottom ones, flipped over. A top-front-right junction is a hand B part, top-front-left is hand A, and so on diagonally. The top long rails are the bottom ones upside down.
 

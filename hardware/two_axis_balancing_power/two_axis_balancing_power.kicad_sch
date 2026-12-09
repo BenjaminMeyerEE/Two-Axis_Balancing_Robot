@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "c588ee87-168f-4a0b-890e-39b30cf52315")
+	(uuid "58e6eab4-1958-4b8d-87c4-f6209b9a30a5")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Comparator:LM393"
@@ -5356,7 +5356,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1d9022d3-5723-4190-8eeb-556cc116f418")
-		(property "Reference" "TPPG1"
+		(property "Reference" "TP7"
 			(at 29.718 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5366,7 +5366,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "PG"
 			(at 29.718 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5415,7 +5415,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPPG1")
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -5594,7 +5594,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "382f41d4-0c30-40be-87c3-96657067e6dd")
-		(property "Reference" "TPNSLEEP1"
+		(property "Reference" "TP4"
 			(at 29.718 127 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5604,7 +5604,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "NSLEEP"
 			(at 29.718 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5653,7 +5653,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPNSLEEP1")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -6225,7 +6225,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4ad6e8d1-2736-46bd-a2e5-98c47e5e78fd")
-		(property "Reference" "TPISENSE1"
+		(property "Reference" "TP2"
 			(at 29.718 116.84 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6235,7 +6235,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "ISENSE"
 			(at 29.718 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6284,7 +6284,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPISENSE1")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -6559,7 +6559,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5c401afc-8f34-4f11-b87b-38e5d66e77c9")
-		(property "Reference" "TPGND1"
+		(property "Reference" "TP5"
 			(at 29.718 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6569,7 +6569,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "GND"
 			(at 29.718 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6618,7 +6618,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPGND1")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -6636,7 +6636,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5c6af2fd-3272-42e2-9763-e0be298e16c6")
-		(property "Reference" "TPBLEV1"
+		(property "Reference" "TP8"
 			(at 29.718 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6646,7 +6646,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "BAT_LEV"
 			(at 29.718 138.43 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6695,7 +6695,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPBLEV1")
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -8172,7 +8172,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c252ac9-df83-485e-a3c1-9b45b51e6b38")
-		(property "Reference" "TP5V1"
+		(property "Reference" "TP9"
 			(at 29.718 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8182,7 +8182,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "5V"
 			(at 29.718 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8231,7 +8231,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TP5V1")
+					(reference "TP9")
 					(unit 1)
 				)
 			)
@@ -9527,7 +9527,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b50cdaa2-232f-4ba0-a3ee-050b1cb9651f")
-		(property "Reference" "TPDIR1"
+		(property "Reference" "TP3"
 			(at 29.718 107.95 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9537,7 +9537,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "DIR"
 			(at 29.718 110.49 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9586,7 +9586,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPDIR1")
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -9927,7 +9927,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "be219d80-9d15-47dc-9a66-add5c9b5ecb1")
-		(property "Reference" "TPPWM1"
+		(property "Reference" "TP1"
 			(at 29.718 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9937,7 +9937,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "PWM"
 			(at 29.718 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9986,7 +9986,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPPWM1")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -10004,7 +10004,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c50bf6ea-3730-45d7-b145-c020ce5fddc2")
-		(property "Reference" "TPVBAT1"
+		(property "Reference" "TP6"
 			(at 29.718 67.31 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10014,7 +10014,7 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
+		(property "Value" "VBAT"
 			(at 29.718 69.85 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10063,7 +10063,7 @@
 		(instances
 			(project "two_axis_balancing_power"
 				(path "/58e6eab4-1958-4b8d-87c4-f6209b9a30a5"
-					(reference "TPVBAT1")
+					(reference "TP6")
 					(unit 1)
 				)
 			)

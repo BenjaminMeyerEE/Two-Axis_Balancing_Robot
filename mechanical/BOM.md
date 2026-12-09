@@ -1,31 +1,29 @@
-# Mechanical parts to buy (v2)
+# Mechanical parts (v2)
 
-I looked up the prices, stock and weights on 2026-12-07, so they will go out of date. The Model column says whether I found a 3D model from the vendor to put in the assembly. Masses marked est are my estimates and the rest are from the product pages.
+This page describes the mechanical parts. Where I buy them and what they cost is in [`BOM.md`](../BOM.md) at the top of the repo. The Model column says whether I found a 3D model from the vendor to put in the assembly. Masses marked est are my estimates and the rest are from the product pages.
 
-| # | Part | Product | Link | Price | Mass | Model |
-|---|---|---|---|---|---|---|
-| 1 | Linear rail and carriage | MGN9H carriage on a 200 mm MGN9 rail. Berserker MGN9H-1R 230 mm (SKU BER1078) cut to 200 mm | https://west3d.com/products/berserker-mgn9h-1r-150-300-350-400-linear-rails-viking-skis-with-carriages | $31 | rail 76 g, carriage 26 g | Carriage yes. Rail: a 300 mm model cut to 200; its holes are drawn undersize |
-| 2 | Drive pulley | ServoCity 3422-0004-0020, GT2 20T, 4 mm bore | https://www.servocity.com/2mm-pitch-gt2-pinion-timing-pulley-4mm-bore-20-tooth/ | $8 | 12 g | Yes |
-| 3 | Idler | Gates 2GT toothed idler, 20T, 6 mm belt, 5 mm bore | https://www.filastruder.com/products/gates-2gt-idler | $5.50 | 6 g est | Yes |
-| 4 | Belt | Gates LL-2GT-6 open belt, 1 m (about 400 mm used) | https://west3d.com/products/gates-gt2-open-belt-ll-2gt-6-6mm-wide-voron-v0-v1-v2-switchwire | $5 | 4 g est | Envelope only |
-| 5 | Slider motor | Pololu 4841, 4.4:1 25D HP 12 V, 48 CPR encoder | https://www.pololu.com/product/4841 | $57 | 95 g | Yes |
-| 6 | Slider motor driver | TI DRV8874 (16-pin HTSSOP), on the power board in place of the TB6612FNG | https://www.ti.com/product/DRV8874 | not priced | – | Part of the power board |
-| 7 | Wheel motor controller | Flipsky Mini FSESC4.20 50 A with heat sink, 67 x 39 x 18.3 mm | https://flipsky.net/collections/v4-series/products/mini-fsesc4-20-50a-base-on-vesc%C2%AE-4-12-with-aluminum-anodized-heat-sink | $56 | 80 g | None exists; envelope block |
-| 8 | Wheel encoder | SmallRobots AS5047P encoder board, 21 x 17 mm, two M2 holes 17 mm apart | https://www.tindie.com/products/smallrobots/as5047p-encoder-board-for-robots-motor-control/ | $17 | 2 g est | Yes |
-| 9 | Encoder magnet | Radial Magnets 9049, 6 x 2.5 mm, diametric | https://www.digikey.com/en/products/detail/radial-magnets-inc/9049/6030786 | $1 | 0.5 g | Plain cylinder |
-| 10 | Battery | Ovonic 3S 2200 mAh 35C short, XT60, 75 x 33 x 25 mm (or Zeee 3S 2200 50C shorty, 75 x 34 x 26.5 mm, 137 g) | https://ampow.com/products/ovonic-3s-35c-2200mah-lipo-battery | $23 | 139 g | None found; envelope block |
-| 11 | Outboard wheel bearing | 625-2RS, 5 x 16 x 5 mm | https://west3d.com/products/625-2rs-bearings | $1 | 5 g est | Yes |
-| 12 | Slider mass | 1018 steel flat bar 3/4 x 1-1/2 in, cut 60 mm long | not re-sourced (the earlier link was for the 5/8 in bar) | about $15 | 342 g | Plain block |
-| 13 | Heat-set inserts | CNC Kitchen M3 x 5.7, 100 pcs (29 used) | https://www.filastruder.com/products/heat-set-insert-m3-x-5-7-100-pieces | $11 | – | – |
-| 14 | Limit switch | Omron D2F hinge-lever; wired COM to ground and NC to PB5 through the 2-pin JST XH connector J6 on the carrier board (plug housing XHP-2) | https://west3d.com/products/omron-mouse-button-micro-switch-d2f-01l | $3 | 0.5 g | Yes |
-| 15 | Wheel motor | SunnySky X2216 V3, short shaft version, with the prop adapter it ships with (the model assumes a bolt-on adapter with an M5 stud) | https://sunnyskyusa.com/products/sunnysky-x2216 | $25 | 67.5 g | From the Fusion export |
-| – | Boards (my own) | Carrier board rev 2 (bare STM32G474, 50 x 50 mm), power board | – | – | 12 / 16 g est | From the KiCad exports |
-
-Items 1 to 15 come to about $258, plus the driver IC.
+| # | Part | Product | Mass | Model |
+|---|---|---|---|---|
+| 1 | Linear rail and carriage | MGN9H carriage (the long block) on a 200 mm MGN9 rail with holes on a 20 mm pitch | rail 76 g, carriage 26 g | Carriage yes. Rail: a 300 mm model cut to 200; its holes are drawn undersize |
+| 2 | Drive pulley | GT2 20T, 4 mm bore, for 6 mm belt (the model is ServoCity 3422-0004-0020) | 12 g | Yes |
+| 3 | Idler | GT2 toothed idler with bearings, 20T, 6 mm belt, 5 mm bore | 6 g est | Yes |
+| 4 | Belt | GT2 open belt, 6 mm wide (Gates LL-2GT-6 or similar), about 400 mm used | 4 g est | Envelope only |
+| 5 | Slider motor | Pololu 4841, 4.4:1 25D HP 12 V, 48 CPR encoder | 95 g | Yes |
+| 6 | Slider motor driver | TI DRV8874 (16-pin HTSSOP), on the power board in place of the TB6612FNG | – | Part of the power board |
+| 7 | Wheel motor controller | Flipsky Mini FSESC4.20 50 A with heat sink, 67 x 39 x 18.3 mm | 80 g | None exists; envelope block |
+| 8 | Wheel encoder | SmallRobots AS5047P encoder board, 21 x 17 mm, two M2 holes 17 mm apart; SPI on a 6-pin JST SH socket, 3.3 V or 5 V by solder bridge; comes with a cable and one magnet | 2 g est | Yes |
+| 9 | Encoder magnet | Radial Magnets 9049, 6 x 2.5 mm, diametric | 0.5 g | Plain cylinder |
+| 10 | Battery | Ovonic 3S 2200 mAh 35C short, XT60, 75 x 33 x 25 mm (or Zeee 3S 2200 50C shorty, 75 x 34 x 26.5 mm, 137 g) | 139 g | None found; envelope block |
+| 11 | Outboard wheel bearing | 625-2RS, 5 x 16 x 5 mm | 5 g est | Yes |
+| 12 | Slider mass | Steel flat bar 3/4 x 1-1/2 in (1018 cold-finished, or A36), cut 60 mm long | 342 g | Plain block |
+| 13 | Heat-set inserts | M3 x 5.7 mm, CNC Kitchen or ruthex (29 used) | – | – |
+| 14 | Limit switch | Omron D2F hinge-lever; wired COM to ground and NC to PB5 through the 2-pin JST XH connector J6 on the carrier board (plug housing XHP-2) | 0.5 g | Yes |
+| 15 | Wheel motor | SunnySky X2216 V3, short shaft version, with the prop adapter it ships with (the model assumes a bolt-on adapter with an M5 stud) | 67.5 g | From the Fusion export |
+| – | Boards (my own) | Carrier board rev 2 (bare STM32G474, 50 x 50 mm), power board | 12 / 16 g est | From the KiCad exports |
 
 ## Notes on specific parts
 
-- **Rail.** The beam has ten inserts on a 20 mm pitch, for a 200 mm rail with its end holes 10 mm from each end. Check where the holes are on the rail that arrives before cutting 15 mm off each end.
+- **Rail.** The beam has ten inserts on a 20 mm pitch, for a 200 mm rail with its end holes 10 mm from each end. Check where the holes are on the rail that arrives before fitting it. A longer rail can be cut down to match.
 - **VESC and the encoder.** VESC 4.12 based hardware, which includes this Flipsky, has RC filters on the hall sensor port. People on the forums say they have to come off before an SPI encoder (AS5047P or TLE5012B) will work. I couldn't find Flipsky's component designators, so check the actual board before ordering the encoder.
 - **VESC connectors.** This is from the diagram on Flipsky's product page.
   - CAN (4-pin): ground, CANL, CANH, 5 V. Only ground, CANL and CANH go to J1 on the carrier board.
@@ -65,7 +63,7 @@ Items 1 to 15 come to about $258, plus the driver IC.
 | 4 | M5 shims: 7.5 OD x 1, 7.5 OD x 0.5, 8 OD x 1.5, 8 OD x 1 | Either side of the bearing; either side of the idler |
 | 2 | Hook-and-loop straps, 16 mm wide | Battery |
 | 2 | Cable ties, up to 4.8 mm wide | VESC |
-| 1 | XT60 Y-lead (one female to two male), with about 200 mm on one branch | Battery to the VESC and, up through the deck, to the power board. The power board's input is fused at 3 A, so the VESC cannot be fed through it. |
+| 1 | XT60 Y-lead: one plug that fits the battery, splitting to two sockets of the same kind as the battery's own (sold as "1 male to 2 female"), with about 200 mm on one branch | Battery to the VESC and, up through the deck, to the power board. The power board's input is fused at 3 A, so the VESC cannot be fed through it. |
 
 The fasteners in the model are simple stand-in shapes so I can check clearances. They are not vendor models.
 
