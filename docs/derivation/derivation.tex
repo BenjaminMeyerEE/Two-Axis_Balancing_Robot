@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,calc}
+
+\title{Two-Axis Balancing Robot\\\large Equations of Motion}
+\author{Benjamin Meyer}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Pitch Axis}
+
+\subsection{Coordinates}
+
+Pitch $[\theta,\ \phi]$\\
+$\theta$: wheel angle from vertical\\
+$\phi$: body angle from vertical
+
+\[
+\text{Actuator:}\quad \psi = \theta - \phi
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6,>=Stealth]
+  % axle A=(0,0.55), CG C=(-0.985,1.811), phi=38 deg
+  \draw[thick] (0,0.55) circle (0.55);
+  \draw[gray] (0,0.55) circle (0.3);
+  \fill (0,0.55) circle (1.2pt);
+  \draw[dashed,gray] (0,0.55) -- (0,2.5);
+  \draw[dashed,gray] (0,0.55) -- ++(50:0.7) node[right,black]{\small wheel ref};
+  % body
+  \draw[very thick] (0,0.55) -- (-0.985,1.811);
+  \node at (-0.62,1.05) {$\psi$};
+  \fill (-0.985,1.811) circle (2pt);
+  % phi
+  \draw (0,1.5) arc[start angle=90,end angle=128,radius=0.95];
+  \node at (-0.25,1.75) {$\phi$};
+  % theta
+  \draw[->] (0,0.25) arc[start angle=-90,end angle=50,radius=0.3];
+  \node at (0,0.12) {\small $\theta$};
+  % d bracket (CG to axle vertical)
+  \draw (-0.985,2.35) -- (-0.985,2.45) -- (0,2.45) -- (0,2.35);
+  \node[above] at (-0.49,2.45) {$d = d_w + d_{lean}$};
+  % h_ax bracket (axle height to CG)
+  \draw (-1.3,1.811) -- (-1.4,1.811) -- (-1.4,0.55) -- (-1.3,0.55);
+  \node[left] at (-1.4,1.18) {$h_{ax}$};
+  % h_cg bracket (ground to CG)
+  \draw (-1.85,1.811) -- (-1.95,1.811) -- (-1.95,0) -- (-1.85,0);
+  \node[left] at (-1.95,0.9) {$h_{cg}$};
+  % h_w bracket
+  \draw (0.8,0) -- (0.9,0) -- (0.9,0.55) -- (0.8,0.55);
+  \node[right] at (0.9,0.27) {$h_w$};
+  % ground
+  \draw[thick] (-2.6,0) -- (1.4,0);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Positions}
+
+Assuming $[\theta_0,\ \phi_0] = [0,\ 0]$:
+\begin{align*}
+d &= d_w + d_{lean} \\
+d_w &= 2\pi h_w \frac{\theta}{2\pi} \\
+d_{lean} &= l\sin\phi \\
+d &= 2\pi h_w \frac{\theta}{2\pi} + l\sin\phi
+\end{align*}
+\begin{align*}
+h_{cg} &= h_{ax} + h_w \\
+h_{cg} &= l\cos\phi + h_w
+\end{align*}
+\[
+\vec{r}_{cg} = \begin{bmatrix} x_{cg} \\ z_{cg} \end{bmatrix}
+= \begin{bmatrix} 2\pi h_w \frac{\theta}{2\pi} + l\sin\phi \\ l\cos\phi + h_w \end{bmatrix}
+\qquad
+\vec{r}_w = \begin{bmatrix} x_w \\ z_w \end{bmatrix}
+= \begin{bmatrix} 2\pi h_w \frac{\theta}{2\pi} \\ h_w \end{bmatrix}
+\]
+
+\subsection{Velocities}
+
+\begin{align*}
+\dot{x}_{cg} &= h_w\dot\theta + l\cos(\phi)\,\dot\phi & \dot{x}_w &= h_w\dot\theta \\
+\dot{z}_{cg} &= -l\sin(\phi)\,\dot\phi & \dot{z}_w &= 0
+\end{align*}
+\[
+\dot{\vec{r}}_{cg} = \begin{bmatrix} h_w\dot\theta + l\cos(\phi)\,\dot\phi \\ -l\sin(\phi)\,\dot\phi \end{bmatrix}
+\qquad
+\dot{\vec{r}}_w = \begin{bmatrix} h_w\dot\theta \\ 0 \end{bmatrix}
+\]
+
+\subsection{Speeds Squared}
+
+\begin{align*}
+|\dot{\vec{r}}_{cg}|^2 &= \big(h_w\dot\theta + l\cos(\phi)\,\dot\phi\big)^2 + \big(-l\sin(\phi)\,\dot\phi\big)^2 \\
+&= h_w^2\dot\theta^2 + l^2\cos^2(\phi)\,\dot\phi^2 + 2h_w\dot\theta\, l\cos(\phi)\,\dot\phi + l^2\sin^2(\phi)\,\dot\phi^2 \\
+|\dot{\vec{r}}_{cg}|^2 &= h_w^2\dot\theta^2 + 2h_w\dot\theta\, l\cos(\phi)\,\dot\phi + l^2\dot\phi^2
+\end{align*}
+\[
+|\dot{\vec{r}}_w|^2 = h_w^2\dot\theta^2
+\]
+
+\subsection{Kinetic Energy}
+
+\begin{align*}
+T &= \textstyle\sum_i \left(\tfrac{1}{2} m_i\, |\dot{\vec{r}}_{cg,i}|^2 + \tfrac{1}{2} I_{cg,i}\,\omega_i^2\right) \\
+&= \tfrac{1}{2}m_{cg}|\dot{\vec{r}}_{cg}|^2 + \tfrac{1}{2}I_{cg}\dot\phi^2 + \tfrac{1}{2}m_w|\dot{\vec{r}}_w|^2 + \tfrac{1}{2}I_w\dot\theta^2 \\
+&= m_{cg}\left(\tfrac{1}{2}h_w^2\dot\theta^2 + h_w\dot\theta\, l\cos(\phi)\,\dot\phi + \tfrac{1}{2}l^2\dot\phi^2\right) + \tfrac{1}{2}I_{cg}\dot\phi^2 + \tfrac{1}{2}m_w h_w^2\dot\theta^2 + \tfrac{1}{2}I_w\dot\theta^2
+\end{align*}
+
+\noindent From here on $m_{cg}$ \& $I_{cg}$ will be notated as $m_B$ \& $I_B$ for clarity
+(anything ${}_{cg}$ will now be ${}_B$).
+
+\[
+T = \dot\theta^2\left(\tfrac{1}{2}m_B h_w^2 + \tfrac{1}{2}m_w h_w^2 + \tfrac{1}{2}I_w\right)
+  + \dot\phi^2\left(\tfrac{1}{2}m_B l^2 + \tfrac{1}{2}I_B\right)
+  + \dot\theta\dot\phi\left(m_B h_w l\cos\phi\right)
+\]
+
+\noindent Small clean-up:
+\[
+T = \tfrac{1}{2}\big[(m_B + m_w)h_w^2 + I_w\big]\dot\theta^2
+  + \tfrac{1}{2}\big[m_B l^2 + I_B\big]\dot\phi^2
+  + m_B h_w l\cos(\phi)\,\dot\theta\dot\phi
+\]
+
+\subsection{Potential Energy}
+
+\begin{align*}
+U &= m_w g z_w + m_B g z_B \\
+  &= m_w g h_w + m_B g\,(l\cos\phi + h_w)
+\end{align*}
+
+\end{document}
