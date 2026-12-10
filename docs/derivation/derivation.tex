@@ -144,4 +144,34 @@ U &= m_w g z_w + m_B g z_B \\
 &\qquad - m_B g l\cos\phi - m_B g h_w - m_w g h_w
 \end{align*}
 
+\subsection{Euler--Lagrange: $\theta$}
+
+\[
+\frac{\partial\mathcal{L}}{\partial\dot\theta} = \big[(m_B + m_w)h_w^2 + I_w\big]\dot\theta + m_B h_w l\cos(\phi)\,\dot\phi
+\]
+\[
+\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot\theta} = \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2
+\]
+\[
+\frac{\partial\mathcal{L}}{\partial\theta} = 0
+\]
+\[
+Q_\theta = \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2
+\]
+
+\subsection{Euler--Lagrange: $\phi$}
+
+\[
+\frac{\partial\mathcal{L}}{\partial\dot\phi} = \big[m_B l^2 + I_B\big]\dot\phi + m_B h_w l\cos(\phi)\,\dot\theta
+\]
+\[
+\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot\phi} = \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B h_w l\sin(\phi)\,\dot\phi\,\dot\theta
+\]
+\[
+\frac{\partial\mathcal{L}}{\partial\phi} = m_B g l\sin(\phi) - m_B h_w l\sin(\phi)\,\dot\theta\,\dot\phi
+\]
+\[
+Q_\phi = \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B g l\sin(\phi)
+\]
+
 \end{document}
