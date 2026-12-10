@@ -131,7 +131,17 @@ T = \tfrac{1}{2}\big[(m_B + m_w)h_w^2 + I_w\big]\dot\theta^2
 
 \begin{align*}
 U &= m_w g z_w + m_B g z_B \\
-  &= m_w g h_w + m_B g\,(l\cos\phi + h_w)
+  &= m_w g h_w + m_B(l\cos\phi + h_w)\,g
+\end{align*}
+
+\subsection{Lagrangian}
+
+\begin{align*}
+\mathcal{L} &= T - U \\
+\mathcal{L} &= \tfrac{1}{2}\big[(m_B + m_w)h_w^2 + I_w\big]\dot\theta^2
+  + \tfrac{1}{2}\big[m_B l^2 + I_B\big]\dot\phi^2
+  + m_B h_w l\cos(\phi)\,\dot\theta\dot\phi \\
+&\qquad - m_B g l\cos\phi - m_B g h_w - m_w g h_w
 \end{align*}
 
 \end{document}
