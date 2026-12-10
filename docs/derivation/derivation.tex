@@ -174,4 +174,26 @@ Q_\theta = \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\d
 Q_\phi = \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B g l\sin(\phi)
 \]
 
+\subsection{Equations of Motion}
+
+\begin{align*}
+\tau = Q_\theta &= \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2 \\
+-\tau = Q_\phi &= \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B g l\sin(\phi)
+\end{align*}
+
+
+\noindent Collecting terms we get
+\[
+\begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} f_1 \\ f_2 \end{bmatrix}
++ \begin{bmatrix} b_1 \\ b_2 \end{bmatrix}\tau
+\]
+\[
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l\cos(\phi) \\ m_B h_w l\cos\phi & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} m_B h_w l\sin(\phi)\,\dot\phi^2 \\ m_B g l\sin\phi \end{bmatrix}
++ \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
+\]
+
 \end{document}
