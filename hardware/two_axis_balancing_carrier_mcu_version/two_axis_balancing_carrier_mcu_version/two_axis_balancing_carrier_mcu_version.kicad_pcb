@@ -4612,7 +4612,7 @@
 				)
 			)
 		)
-		(property "Value" "STM32G474RETx"
+		(property "Value" "STM32G473RETx"
 			(at 0 7.4 0)
 			(layer "F.Fab")
 			(uuid "4ef1fd1a-9dfd-4b65-a407-afabddc4f200")
@@ -4623,7 +4623,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g474re.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32g473re.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

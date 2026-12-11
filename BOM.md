@@ -15,14 +15,14 @@ How to read the prices:
 | Amazon | Mechanical parts, fasteners, wiring | $260.99 | free with Prime | - | $14.35 | $275.34 |
 | Loose hardware | Socket-head and button-head screws and plain nuts, bought by the piece | $17.60 | - | - | - | $17.60 |
 | DigiKey | Roll motor, connectors and the board parts that are cheapest there | $68.92 | $4.99 | - | $4.07 | $77.98 |
-| LCSC | The three chips DigiKey is out of and the board parts that are cheaper there | $46.53 | $15.00 | est. $11.63 | $3.38 | $76.54 |
+| LCSC | The three chips DigiKey is out of and the board parts that are cheaper there | $53.98 | $15.00 | est. $13.49 | $3.79 | $86.27 |
 | JLCPCB | Both bare boards, 5 of each, and a stencil for each | $27.00 | $15.00 | est. $12.75 | $2.31 | $57.06 |
 | Tindie | Wheel encoder board | $17.00 | $8.00 | - | $1.38 | $26.38 |
 | Makerspace | Filament for the printed parts, charged per gram | $27.40 | - | - | - | $27.40 |
 | Already bought | Wheel motor controller, Flipsky Mini FSESC4.20 50 A | | | | | $80.00 |
-| **Total** | | | | | | **about $640** |
+| **Total** | | | | | | **about $650** |
 
-Of that, $80.00 is already spent and about $560 is left to order.
+Of that, $80.00 is already spent and about $570 is left to order.
 
 Filament is charged by the gram at the university makerspace. The weights are estimated from the part volumes. I already have the workshop supplies, the charger, the crimp tool, the debug probe and some of the board parts. Those are listed at the end for reference and are not in the total.
 
@@ -127,13 +127,13 @@ Subtotal $68.92 before tax plus $4.99 shipping. That is USPS Ground Advantage, t
 
 On 2026-12-08 the microcontroller, the IMU and the motor driver were out of stock at DigiKey and at every other authorized distributor I checked. That was Mouser, Newark, TME, Avnet, Future, and the ST and TI stores. LCSC was the only seller with stock that is not a broker. The LCSC prices and stock here came from a price comparison site and not from LCSC's own pages, so check each line in the cart. If a part turns out to cost more than the DigiKey price next to it, buy it at DigiKey instead.
 
-Subtotal $46.53 before tax. Shipping is est. $15.00 and import duty is est. $11.63. The part codes are in [`BOM-lcsc.csv`](BOM-lcsc.csv).
+Subtotal $53.98 before tax. Shipping is est. $15.00 and import duty is est. $13.49. The part codes are in [`BOM-lcsc.csv`](BOM-lcsc.csv).
 
 ### Chips that are out of stock everywhere else
 
 | Where used | Part | Manufacturer part | LCSC code | Price | Notes |
 |---|---|---|---|---|---|
-| Carrier U4 | Microcontroller, LQFP-64 | STM32G474RET6 | [C521608](https://www.lcsc.com/search?q=C521608) | about $12.65 | Only 7 in stock |
+| Carrier U4 | Microcontroller, LQFP-64 | STM32G473RET6 | [C730120](https://www.lcsc.com/search?q=C730120) | about $20.10 | 318 in stock on 2026-12-11 |
 | Carrier U2 | IMU, LGA-14 | ICM-42688-P | [C1850418](https://www.lcsc.com/search?q=C1850418) | about $25.04 | About five times its usual price, which is $4.86 at DigiKey |
 | Power U4 | H-bridge driver, HTSSOP-16 | DRV8874PWPR | [C1855818](https://www.lcsc.com/search?q=C1855818) | about $3.51 |  |
 
@@ -160,7 +160,7 @@ LCSC sells in minimum packs, so the Buy column is often 100. The At DigiKey colu
 
 - LCSC ships from China and does not publish US shipping rates. Buyers have reported about $7 to $22 for a small package. Duty is not collected at checkout. The carrier may bill it at delivery, and I estimated it at 25 %. Some packages sent by postal services arrived with no duty charged.
 - LCSC can ship its package together with a JLCPCB order. The JLCPCB order is addressed to LCSC's Hong Kong warehouse and then selected at LCSC checkout. That replaces two shipping charges with one. I could not find how duty is handled on a combined US package.
-- Only 7 of the microcontroller were in stock and DigiKey quotes a 52 week lead time. A NUCLEO-G474RE board has the same chip in the same package and was listed at about $20 to $24 at ST and Newark, so it can be used as a donor.
+- The microcontroller is the STM32G473RET6. It is the STM32G474RET6 without the high resolution timer, which this board does not use, and the package and pinout are the same, so either chip fits. LCSC showed the STM32G474RET6 (C521608) at about $12.65 with only 7 in stock. DigiKey quotes a 52 week lead time for both. A NUCLEO-G474RE board has the STM32G474RET6 on it and was listed at about $20 to $24 at ST and Newark, so it can be used as a donor.
 - DigiKey expects the IMU back in stock on 2027-08-03. LCSC also lists parts called ICM-42688-P from other manufacturers (Tokmas, HXY) for under $3. Those are not the TDK part.
 - JLCPCB's parts database showed the motor driver at about $1.01, so the real price may be lower than listed. DigiKey expects stock on 2027-03-01. The DRV8876PWPR is in stock there at $1.95. It is the 3.5 A part in the same family, which still covers the 2.4 A limit used here. Its current sense scaling is different, so R14 and the limit would need to be recalculated from its datasheet.
 - The capacitors and resistors on this order are from Fenghua, UniOhm, Samsung and Yageo. They have the same value, tolerance, voltage and package as the DigiKey parts they replace.
@@ -203,9 +203,8 @@ The parts are printed at the university makerspace, which charges for material b
 
 | Material | Estimated weight | Likely range | Rate | Cost | Used for |
 |---|---|---|---|---|---|
-| PLA-CF, black | 550 g | 450 to 650 g | $0.03 per g | $16.50 | Frame posts, rails, junctions, rail beam and shelf |
-| PETG, red | 285 g | 235 to 335 g | $0.02 per g | $5.70 | Brackets, braces, plates, wheel hub, bumper caps |
-| PETG, black | 90 g | 75 to 105 g | $0.02 per g | $1.80 | Deck and four small parts |
+| PLA-CF, red | 550 g | 450 to 650 g | $0.03 per g | $16.50 | Frame posts, rails, junctions, rail beam and shelf |
+| PETG, black | 375 g | 310 to 440 g | $0.02 per g | $7.50 | Brackets, braces, plates, wheel hub, bumper caps, deck and four small parts |
 | TPU 95A, black | 85 g | 75 to 90 g | $0.04 per g | $3.40 | One tire |
 | **Total** | 1010 g | | | **$27.40** | |
 

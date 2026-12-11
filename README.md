@@ -3,7 +3,7 @@
 A one-wheeled robot that balances in pitch and roll. The two axes use different
 hardware. Pitch drives the wheel with a brushless motor through a VESC over CAN. Roll
 slides a steel mass sideways along a linear rail using a brushed gearmotor and an
-H-bridge on a custom power board. Both loops run on an STM32G474 with an ICM-42688-P
+H-bridge on a custom power board. Both loops run on an STM32G473 with an ICM-42688-P
 IMU on a custom carrier board. The two boards are 4-layer and designed in KiCad, and
 the frame is 3D printed.
 
@@ -23,7 +23,7 @@ the frame is 3D printed.
 | Parameter | Value |
 |---|---|
 | Layout | One wheel. Pitch is balanced by the wheel and roll by a sliding mass |
-| Controller | STM32G474RET6 (LQFP-64) directly on the carrier board |
+| Controller | STM32G473RET6 (LQFP-64) directly on the carrier board |
 | IMU | ICM-42688-P over SPI, both interrupt lines connected |
 | Pitch drive | SunnySky X2216 brushless motor via a Flipsky Mini FSESC4.20 (VESC), commanded over CAN |
 | Pitch feedback | AS5047P magnetic encoder, SPI to the VESC |
@@ -50,7 +50,7 @@ MATLAB. The pitch-axis derivation is summarized under
 [Equations of motion](#equations-of-motion).
 
 The carrier board is on rev 2. Rev 1 used a Nucleo-G474RE. Rev 2 drops it and puts a
-bare STM32G474RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
+bare STM32G473RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
 50 × 50 mm. The rev 1 project is kept in the repository for reference. I reworked the
 power board at the same time and changed the roll motor driver from a TB6612FNG to a
 DRV8874, which adds a current reading and a built-in current limit.
@@ -59,7 +59,7 @@ DRV8874, which adds a current reading and a built-in current limit.
 
 | Path | Contents |
 |---|---|
-| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/` | Carrier board KiCad project (rev 2, bare STM32G474) |
+| `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/` | Carrier board KiCad project (rev 2, bare STM32G473) |
 | `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/bom/` | Interactive BOM for the carrier board (`ibom.html`) |
 | `hardware/two_axis_balancing_power/` | Power board KiCad project |
 | `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
@@ -138,7 +138,7 @@ unmirrored, so features line up between layers.
 
 ### Carrier board
 
-50 × 50 mm. Holds the STM32G474RET6 and everything the control loop reads.
+50 × 50 mm. Holds the STM32G473RET6 and everything the control loop reads.
 
 | | |
 |---|---|
@@ -259,6 +259,6 @@ renders above are straight from KiCad, which draws them in its default green.
 | File | Contents |
 |---|---|
 | `mechanical/out/robot_v2.step` | The full assembly |
-| `mechanical/out/stl_v2/` | One STL per printed shape. PLA-CF and bumper cap file names end with the number to print |
+| `mechanical/out/stl_v2/to_print/` | One STL per printed shape. Each file name starts with the material and color, then the number to print, so the folder sorts by filament |
 | `mechanical/BOM.md` | The mechanical parts, the fasteners, and where each vendor model came from |
 | `mechanical/PRINTING.md` | Materials, print orientation and assembly order |

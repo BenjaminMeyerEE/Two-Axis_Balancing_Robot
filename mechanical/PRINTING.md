@@ -1,6 +1,6 @@
 # Printing and assembly notes (v2)
 
-STL files are in `out/stl_v2/`. Each one already lies the way it prints, resting on the bed, so it can go straight into the slicer. The table says how each one lies. The PLA-CF files and the bumper caps end with the number to print, for example `post_x4`. Every part fits the X1 Carbon and P2S beds (both 256 mm); the longest are the shelf and deck at 234 mm. Print each material's real parts on the printer that made that material's test pieces (PLA-CF: the P2S).
+The STL files to print are in `out/stl_v2/to_print/`; that folder holds exactly the pieces of this model and nothing else. Each one already lies the way it prints, resting on the bed, so it can go straight into the slicer. The table says how each one lies. Every file name starts with the material and colour, then the number to print, for example `PLA-CF_red_x4_post.stl`. The folder therefore sorts by filament and then by count, and the names alone say what to load and how many copies to make. Every part fits the X1 Carbon and P2S beds (both 256 mm); the longest are the shelf and deck at 234 mm. Print each material's real parts on the printer that made that material's test pieces (PLA-CF: the X1 Carbon; PETG: the P2S).
 
 ## Colours and materials
 
@@ -8,51 +8,49 @@ The model uses two colours, both stock filament colours:
 
 | Colour in the model | Material | Parts |
 |---|---|---|
-| Black | PLA-CF (Bambu) | Posts, long rails, short rails, junctions, rail beam |
-| Black | PLA-CF or PETG | Shelf |
-| Red | PETG | Bumper caps, diagonal braces, end brackets, axle plates, hub, carriage plate, encoder bracket, magnet cap |
-| Black | PETG | Deck, tension block, belt clamp, steel strap, wire clip |
+| Red | PLA-CF (Bambu) | Posts, long rails, short rails, junctions, rail beam, shelf |
+| Black | PETG | Bumper caps, diagonal braces, end brackets, axle plates, hub, carriage plate, encoder bracket, magnet cap, deck, tension block, belt clamp, steel strap, wire clip |
 | Black | TPU 95A | Tyre |
 
 PETG is used where a part is clamped, flexes or sits near a motor; PLA-CF is brittle in pinch clamps and softens near 55 °C. Markforged Onyx or Fuse Nylon 12 are stronger choices for the two end brackets and the carriage plate, but they only come in black/grey.
 
 ## Parts, quantity and orientation
 
-| Part | Qty | Orientation on the bed | Supports |
+| Part and file | Qty | Orientation on the bed | Supports |
 |---|---|---|---|
-| Post (150 mm), `post_x4` | 4 | Lying on a side, cross holes upright | None |
-| Long rail (197 mm), `long_rail_x4` | 4 | Lying on a side, junction and axle-plate holes upright | None |
-| Short rail (82 mm), `short_rail_x4` | 4 | Lying on a side, junction holes upright | None |
-| Junction with the brace seat, `junction_with_brace_seat_x4` | 4 | Base down, post socket up | None (sockets bridge 15 mm; the nut slot in the seat bridges 2.7 mm) |
-| Plain junction, `junction_plain_x4` | 4 | Base down, post socket up | None |
-| Bumper cap, `bumper_cap_a_x4` and `bumper_cap_b_x4` (mirror images) | 4 + 4 | Standing on its edge the way it sits on a bottom junction, sloped side of the ribs down. It stands on a 1.6 mm wide L, so use a brim | None (the ribs have 45° undersides) |
-| Shelf, `shelf_x1` | 1 | Flat, VESC guides, lead guards and strap loops up | None (the strap loops bridge 17 mm) |
-| Deck | 1 | Flat, board posts and ribs up | None |
-| Diagonal brace (229 mm) | 2 | Flat on its outer face, so the half-laps at the ends are open upward. It lies diagonally in the file and takes 190 x 143 mm of bed | None |
-| Wire clip | 1 | Standing on an end face, so the hook shape lies flat on the bed | None |
-| Axle plate, motor side | 1 | Flat on its large face, counterbores up | Under the plate, between the two end bosses. The bosses are 10 mm thick and the plate 6 mm, so the plate sits 2 mm off the bed |
-| Axle plate, outboard | 1 | Flat on its large face, outer face up | Under the plate, between the two end bosses (2 mm, as the motor-side plate) |
-| Hub | 1 | Axis vertical, motor side down | Under the web only (inside the cup) |
-| Tyre (TPU), `tyre_50_R102` | 1 | Axis vertical | None |
-| Magnet cap | 1 | Magnet pocket up | None |
-| Encoder bracket | 1 | Outer face down, legs up | None |
-| Rail beam, `rail_beam_x1` | 1 | Flat, countersinks up | None |
-| End bracket, motor side | 1 | As installed | From the build plate (under the bar and motor pad) |
-| End bracket, idler side | 1 | As installed | From the build plate (under the bar and tensioner floor) |
-| Tension block | 1 | Flat | None |
-| Carriage plate | 1 | On its long side lip (the side away from the belt), so the layers run along the rail | One small support under the belt tab |
-| Belt clamp | 1 | Flat, nut pockets up | None |
-| Steel strap | 1 | Flat | None |
+| Post (150 mm), `PLA-CF_red_x4_post` | 4 | Lying on a side, cross holes upright | None |
+| Long rail (197 mm), `PLA-CF_red_x4_long_rail` | 4 | Lying on a side, junction and axle-plate holes upright | None |
+| Short rail (82 mm), `PLA-CF_red_x4_short_rail` | 4 | Lying on a side, junction holes upright | None |
+| Junction with the brace seat, `PLA-CF_red_x4_junction_with_brace_seat` | 4 | Base down, post socket up | None (sockets bridge 15 mm; the nut slot in the seat bridges 2.7 mm) |
+| Plain junction, `PLA-CF_red_x4_junction_plain` | 4 | Base down, post socket up | None |
+| Bumper cap, `PETG_black_x4_bumper_cap_a` and `PETG_black_x4_bumper_cap_b` (mirror images) | 4 + 4 | Standing on its edge the way it sits on a bottom junction, sloped side of the ribs down. It stands on a 1.6 mm wide L, so use a brim | None (the ribs have 45° undersides) |
+| Shelf, `PLA-CF_red_x1_shelf` | 1 | Flat, VESC guides, lead guards and strap loops up | None (the strap loops bridge 17 mm) |
+| Deck, `PETG_black_x1_deck` | 1 | Flat, board posts and ribs up | None |
+| Diagonal brace (229 mm), `PETG_black_x2_diagonal_brace` | 2 | Flat on its outer face, so the half-laps at the ends are open upward. It lies diagonally in the file and takes 190 x 143 mm of bed | None |
+| Wire clip, `PETG_black_x1_wire_clip` | 1 | Standing on an end face, so the hook shape lies flat on the bed | None |
+| Axle plate, motor side, `PETG_black_x1_axle_plate_motor` | 1 | Flat on its large face, counterbores up | Under the plate, between the two end bosses. The bosses are 10 mm thick and the plate 6 mm, so the plate sits 2 mm off the bed |
+| Axle plate, outboard, `PETG_black_x1_axle_plate_outboard` | 1 | Flat on its large face, outer face up | Under the plate, between the two end bosses (2 mm, as the motor-side plate) |
+| Hub, `PETG_black_x1_hub_50` | 1 | Axis vertical, motor side down | Under the web only (inside the cup) |
+| Tyre, `TPU-95A_black_x1_tyre_50_R102` | 1 | Axis vertical | None |
+| Magnet cap, `PETG_black_x1_magnet_cap` | 1 | Magnet pocket up | None |
+| Encoder bracket, `PETG_black_x1_encoder_bracket` | 1 | Outer face down, legs up | None |
+| Rail beam, `PLA-CF_red_x1_rail_beam` | 1 | Flat, countersinks up | None |
+| End bracket, motor side, `PETG_black_x1_end_bracket_motor` | 1 | As installed | From the build plate (under the bar and motor pad) |
+| End bracket, idler side, `PETG_black_x1_end_bracket_idler` | 1 | As installed | From the build plate (under the bar and tensioner floor) |
+| Tension block, `PETG_black_x1_tension_block` | 1 | Flat | None |
+| Carriage plate, `PETG_black_x1_carriage_plate` | 1 | On its long side lip (the side away from the belt), so the layers run along the rail | One small support under the belt tab |
+| Belt clamp, `PETG_black_x1_belt_clamp` | 1 | Flat, nut pockets up | None |
+| Steel strap, `PETG_black_x1_steel_strap` | 1 | Flat | None |
 
-The tyre in the assembly has a 102 mm crown radius. That is just under the height of the centre of mass (about 109 mm), so the robot still falls over sideways on its own, but slowly: a time constant of about 0.5 s. The earlier 85 mm tyre (`tyre_50_R85`, about 0.3 s) is exported as well, along with 78 mm and 92 mm ones; they all fit the same hub. A crown radius above about 109 mm would make roll stable on its own.
+The tyre in the assembly has a 102 mm crown radius. That is just under the height of the centre of mass (about 109 mm), so the robot still falls over sideways on its own, but slowly: a time constant of about 0.5 s. The earlier 85 mm tyre (about 0.3 s) is exported as well, along with 78 mm and 92 mm ones, in `out/stl_v2/other_tyre_crowns/`, outside the `to_print` folder. Those three are alternatives to try, so their names carry no count; they all fit the same hub. A crown radius above about 109 mm would make roll stable on its own.
 
 The four top junctions are the same two shapes as the bottom ones, turned over: a top-front-right junction is a plain one, top-front-left has the brace seat, and so on diagonally. The top long rails are the bottom ones turned upside down.
 
 Every junction has a hex pocket on its inner faces for each of its six M3 nuts.
 
-The bumpers are separate red caps, one on each junction. A cap is a 1.6 mm skin round the two outer faces of the junction's upright with a rib on each face, and it is held by the two post screws, which pass through it. The ribs stand 6 mm off the junction, further than any screw head, the end-bracket clamps or the limit-switch terminals, so they are what the robot lands on when it falls over, and a broken one can be swapped without reprinting a junction. The two cap files are mirror images. `a` goes on the same four corners as the junctions with the brace seat (bottom front-right, bottom back-left, top front-left, top back-right) and `b` on the other four. On a bottom junction the sloped side of the ribs faces down; on a top junction the cap is the other way up.
+The bumpers are separate black PETG caps, one on each red junction. A cap is a 1.6 mm skin round the two outer faces of the junction's upright with a rib on each face, and it is held by the two post screws, which pass through it. The ribs stand 6 mm off the junction, further than any screw head, the end-bracket clamps or the limit-switch terminals, so they are what the robot lands on when it falls over, and a broken one can be swapped without reprinting a junction. The two cap files are mirror images. `a` goes on the same four corners as the junctions with the brace seat (bottom front-right, bottom back-left, top front-left, top back-right) and `b` on the other four. On a bottom junction the sloped side of the ribs faces down; on a top junction the cap is the other way up.
 
-Four junctions carry a brace seat on their outer face; the other four are plain. The ones with a seat go bottom front-right, bottom back-left, top front-left and top back-right, so one brace crosses the front face and one crosses the back face, leaning opposite ways. The two braces are identical.
+Four junctions carry a brace seat on their outer face; the other four are plain. The ones with a seat go bottom front-right, bottom back-left, top front-left and top back-right, so one brace crosses the front face and one crosses the back face, leaning opposite ways. The two braces are identical, so there is one file for both.
 
 Use 4 walls and 25–40 % infill for brackets, plates and the hub; tubes come out nearly solid with 3 walls.
 
@@ -63,8 +61,9 @@ Use 4 walls and 25–40 % infill for brackets, plates and the hub; tubes come ou
 | 3.4 mm | M3 clearance |
 | 4.0 mm | M3 heat-set insert in PETG, hole printed upright: both end brackets and the two encoder-bracket holes in the outboard plate |
 | 4.1 mm | M3 heat-set insert in PETG, hole printed lying on its side: the rail-side ends of both axle plates, the carriage end walls and the tension block |
-| 4.2 mm | M3 heat-set insert in PLA-CF: the rail beam. The PETG sizes are the ones that fitted best on my hole gauge; the PLA-CF size is still the starting value, so check it on the PLA-CF gauge before printing the beam |
-| 1.7 mm | M2 self-tapping pilot (limit switch, encoder board, the eight board posts on the deck, the two wire-clip bosses on the deck) |
+| 4.2 mm | M3 heat-set insert in PLA-CF: the rail beam. This and the two PETG sizes are the ones that fitted best on my hole gauges |
+| 1.73 mm | M2 self-tapping pilot (limit switch, encoder board, the eight board posts on the deck, the two wire-clip bosses on the deck). Scaled from my test with a #8-18 self-tapping screw, which fitted a 3.6 mm pilot best |
+| 6.6 mm cone, 90° | Countersunk M3 (rail beam, carriage plate, slider-motor pad). Scaled from my test with a countersunk M4, which fitted an 8.8 mm cone best |
 | 5.3 mm | M5 clearance |
 | 15.2 / 15.3 mm square | Sockets for the 15 mm tubes |
 
