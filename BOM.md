@@ -12,16 +12,17 @@ How to read the prices:
 
 | Order | What | Items | Shipping | Import duty | Tax | Total |
 |---|---|---|---|---|---|---|
-| Amazon | Mechanical parts, fasteners, wiring | $291.88 | free with Prime | - | $16.05 | $307.93 |
+| Amazon | Mechanical parts, fasteners, wiring | $260.99 | free with Prime | - | $14.35 | $275.34 |
+| Loose hardware | Socket-head and button-head screws and plain nuts, bought by the piece | $17.60 | - | - | - | $17.60 |
 | DigiKey | Roll motor, connectors and the board parts that are cheapest there | $68.92 | $4.99 | - | $4.07 | $77.98 |
 | LCSC | The three chips DigiKey is out of and the board parts that are cheaper there | $46.53 | $15.00 | est. $11.63 | $3.38 | $76.54 |
 | JLCPCB | Both bare boards, 5 of each, and a stencil for each | $27.00 | $15.00 | est. $12.75 | $2.31 | $57.06 |
 | Tindie | Wheel encoder board | $17.00 | $8.00 | - | $1.38 | $26.38 |
-| Makerspace | Filament for the printed parts, charged per gram | $26.90 | - | - | - | $26.90 |
+| Makerspace | Filament for the printed parts, charged per gram | $27.40 | - | - | - | $27.40 |
 | Already bought | Wheel motor controller, Flipsky Mini FSESC4.20 50 A | | | | | $80.00 |
-| **Total** | | | | | | **about $650** |
+| **Total** | | | | | | **about $640** |
 
-Of that, $80.00 is already spent and about $570 is left to order.
+Of that, $80.00 is already spent and about $560 is left to order.
 
 Filament is charged by the gram at the university makerspace. The weights are estimated from the part volumes. I already have the workshop supplies, the charger, the crimp tool, the debug probe and some of the board parts. Those are listed at the end for reference and are not in the total.
 
@@ -29,7 +30,7 @@ The board components are split between DigiKey and LCSC to get the lowest total.
 
 ## Amazon
 
-Subtotal $291.88 before tax. Shipping is free with Prime on eligible listings. A few of these are sold by third party sellers, so confirm the Prime badge on each one.
+Subtotal $260.99 before tax. Shipping is free with Prime on eligible listings. A few of these are sold by third party sellers, so confirm the Prime badge on each one.
 
 ### Mechanical parts
 
@@ -49,9 +50,6 @@ Subtotal $291.88 before tax. Shipping is free with Prime on eligible listings. A
 
 | Item | Listing | You get | Price | Notes |
 |---|---|---|---|---|
-| M3 socket-head screws, 6 to 20 mm, and M3 nuts | [Kadrick M3 socket-head kit, 400 pcs](https://www.amazon.com/dp/B0B51BFSWZ) | 30 to 40 of each length, 200 nuts | est. $10.00 | M3 x 20 (9), x 16 (2), x 12 (6), x 8 (14), x 6 (4), and the 58 plain nuts |
-| M3 x 25 socket-head | [uxcell M3 x 25, black, 12.9](https://www.amazon.com/dp/B00W97N7R0) | 100 | est. $11.00 | 52 used |
-| M3 x 25 button-head | [uxcell M3 x 25 button head](https://www.amazon.com/dp/B09Q5VR7R3) | 50 | about $9.89 | 16 used |
 | M3 countersunk, 6, 8 and 10 mm | [iexcell M3 flat-head kit, 250 pcs](https://www.amazon.com/dp/B073J4CRZV) | 50 of each length | $8.96 | M3 x 10 (4), x 8 (2), x 6 (4) |
 | M3 nyloc nuts | [MonsterBolts M3 nyloc, DIN 985](https://www.amazon.com/dp/B083YVFSD9) | 50 | est. $7.00 | 16 used |
 | M2 self-tapping screws, 6, 8 and 10 mm | [HanTof M2/M3/M4 self-tapping kit, 625 pcs](https://www.amazon.com/dp/B09CPHWX7P) | 60 of each M2 length | about $8.99 | M2 x 6 (2), x 8 (10), x 10 (2) |
@@ -73,10 +71,27 @@ Subtotal $291.88 before tax. Shipping is free with Prime on eligible listings. A
 | Battery straps, hook-and-loop, 16 mm wide | [Secure Cable Ties cinch straps, 8 x 5/8 in](https://www.amazon.com/dp/B07MTNGVYP) | 5 | est. $7.00 | Two used |
 
 - The steel bar on Amazon is hot rolled A36. It has mill scale and can be up to 0.8 mm over or under size. The mass comes out the same. For a cleaner fit, Speedy Metals sells cold finished 1018 in this size at $14.04 for 12 in plus shipping.
-- 54 of the 58 M3 nuts sit in printed pockets sized for standard nuts, 5.5 mm across the flats and 2.4 mm thick. The nuts in the kit should be that size. If they are not, [this DIN 934 pack](https://www.amazon.com/dp/B00DGB3EYY) lists those dimensions.
 - VESC 4.12 hardware uses JST PH 2.0 mm sockets, and Flipsky's manuals for its other 4.x boards show a 4-pin CAN port and a 6-pin sensor port. I could not confirm this for the Mini FSESC4.20, so measure the pin pitch on the board before opening the PH kit.
 - The CAN lead is made from one PH lead and one XH lead. The VESC's pins are ground, CANL, CANH, 5 V. J1 on the carrier is CANH, CANL, ground, unused. Connect CANH to CANH, CANL to CANL and ground to ground, and leave the 5 V wire off.
 - The Pololu motor ends in a 6-pin 0.1 in socket that needs to be replaced with XH plugs. Red and black are the motor wires and go to a 2-pin plug for J3 on the power board. Blue (encoder supply), green (ground), yellow (A) and white (B) go to a 4-pin plug for J3 on the carrier in that order.
+
+## Loose hardware
+
+I can get socket-head and button-head screws and plain nuts by the piece for $0.10 each, so these are not in the Amazon order. The quantities to buy include a few spares. Subtotal $17.60.
+
+| Item | Used | Buy | Cost | Where it goes |
+|---|---|---|---|---|
+| M3 x 25 socket-head | 52 | 55 | $5.50 | Junctions to posts and rails (48), end-bracket pinch bolts (4) |
+| M3 x 20 socket-head | 9 | 10 | $1.00 | Axle plates through the long rails (8), belt tension screw (1) |
+| M3 x 16 socket-head | 2 | 3 | $0.30 | Encoder bracket |
+| M3 x 12 socket-head | 6 | 7 | $0.70 | Belt clamp (2), diagonal braces (4) |
+| M3 x 8 socket-head | 14 | 16 | $1.60 | Rail to beam (10), steel strap (4) |
+| M3 x 6 socket-head | 4 | 5 | $0.50 | Wheel motor to its plate |
+| M3 x 25 button-head | 16 | 18 | $1.80 | Shelf and deck to the rails |
+| M3 nut, plain | 58 | 62 | $6.20 | 48 in the junctions, four in the brace seats, two in the belt clamp, four on the end-bracket pinch bolts |
+
+- 54 of the 58 M3 nuts sit in printed pockets sized for standard nuts, 5.5 mm across the flats and 2.4 mm thick. Try one nut in a junction pocket before buying the rest. If they do not fit, [this DIN 934 pack](https://www.amazon.com/dp/B00DGB3EYY) lists those dimensions.
+- The nyloc nuts, the stainless M5 x 16 screw, the countersunk screws, the self-tapping screws and the thin M5 shims are still in the Amazon list.
 
 ## DigiKey
 
@@ -99,14 +114,13 @@ Subtotal $68.92 before tax plus $4.99 shipping. That is USPS Ground Advantage, t
 | Carrier J6 | JST XH header, 2-pin, vertical | B2B-XH-A | [455-B2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-B2B-XH-A-ND) | 1 | 1 | $0.10 | $0.10 |
 | Power J3 | JST XH header, 2-pin, right-angle | S2B-XH-A | [455-S2B-XH-A-ND](https://www.digikey.com/en/products/result?keywords=455-S2B-XH-A-ND) | 1 | 1 | $0.14 | $0.14 |
 | Carrier J2 and power J2 | IDC box header, 2 x 5, 2.54 mm | 302-S101 | [ED1543-ND](https://www.digikey.com/en/products/result?keywords=ED1543-ND) | 2 | 2 | $0.27 | $0.54 |
-| Carrier TP5 TP14 | Test point loop, Keystone 5015 | 5015 | [36-5015CT-ND](https://www.digikey.com/en/products/result?keywords=36-5015CT-ND) | 2 | 2 | $0.20 | $0.40 |
+| Carrier TP3 TP8 | Test point loop, Keystone 5015 | 5015 | [36-5015CT-ND](https://www.digikey.com/en/products/result?keywords=36-5015CT-ND) | 2 | 2 | $0.20 | $0.40 |
 | Slider limit switch | Micro switch with hinge lever | D2F-01L | [SW154-ND](https://www.digikey.com/en/products/result?keywords=SW154-ND) | 1 | 1 | $1.44 | $1.44 |
 | Wheel encoder magnet (spare) | Magnet 6 x 2.5 mm, diametric | 9049 | [469-1075-ND](https://www.digikey.com/en/products/result?keywords=469-1075-ND) | 1 | 1 | $0.78 | $0.78 |
 | Roll motor | Pololu 4841, 4.4:1 25D HP 12 V gearmotor with 48 CPR encoder | 4841 | [2183-4841-ND](https://www.digikey.com/en/products/result?keywords=2183-4841-ND) | 1 | 1 | $56.95 | $56.95 |
 
 - Capacitors and resistors are bought in tens. At that quantity the price per part drops enough that ten cost about the same as three.
 - DigiKey sells the Pololu motor as a marketplace item that ships from Pololu, so it may add a separate shipping charge in the cart. It is the same price at pololu.com.
-- TP5 and TP14 are in the carrier schematic but not on the board yet. Leave the two test point loops off the order until they are.
 - DigiKey marks some parts as tariff may apply and only shows the amount in the cart, so the total can come out slightly higher.
 
 ## LCSC
@@ -185,15 +199,15 @@ These prices are estimates. The real quote shows up when the Gerbers are uploade
 
 ## Makerspace filament
 
-The parts are printed at the university makerspace, which charges for material by the gram. The weights are estimates from the part volumes, so the charge could be anywhere from about $22 to $31. The slicer gives the real number including supports. I assumed no sales tax.
+The parts are printed at the university makerspace, which charges for material by the gram. The weights are estimates from the part volumes, so the charge could be anywhere from about $23 to $32. The slicer gives the real number including supports. I assumed no sales tax.
 
 | Material | Estimated weight | Likely range | Rate | Cost | Used for |
 |---|---|---|---|---|---|
 | PLA-CF, black | 550 g | 450 to 650 g | $0.03 per g | $16.50 | Frame posts, rails, junctions, rail beam and shelf |
-| PETG, red | 340 g | 280 to 400 g | $0.02 per g | $6.80 | Deck, brackets, plates, wheel hub |
-| PETG, black | 10 g | about 10 g | $0.02 per g | $0.20 | Four small parts |
+| PETG, red | 285 g | 235 to 335 g | $0.02 per g | $5.70 | Brackets, braces, plates, wheel hub, bumper caps |
+| PETG, black | 90 g | 75 to 105 g | $0.02 per g | $1.80 | Deck and four small parts |
 | TPU 95A, black | 85 g | 75 to 90 g | $0.04 per g | $3.40 | One tire |
-| **Total** | 985 g | | | **$26.90** | |
+| **Total** | 1010 g | | | **$27.40** | |
 
 ## Parts I already have
 

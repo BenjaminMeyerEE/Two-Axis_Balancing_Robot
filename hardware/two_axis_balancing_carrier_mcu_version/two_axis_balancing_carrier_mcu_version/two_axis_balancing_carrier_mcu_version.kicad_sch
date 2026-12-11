@@ -7339,7 +7339,7 @@
 		(uuid "0fbdd823-2c97-47d8-971e-fc26d7410e6d")
 	)
 	(label "CAN_RX"
-		(at 68.58 148.59 0)
+		(at 68.58 128.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7378,16 +7378,6 @@
 		)
 		(uuid "142a0d1f-4e9d-45fe-9893-3b61df817754")
 	)
-	(label "INT1"
-		(at 68.58 118.11 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "16d62dfa-5286-407c-97d1-3d8bdd686752")
-	)
 	(label "MOTOR_NSLEEP"
 		(at 46.99 45.72 180)
 		(effects
@@ -7408,16 +7398,6 @@
 		)
 		(uuid "1826d14d-f91c-4665-8a9f-7a6e9be19ac8")
 	)
-	(label "SDI"
-		(at 49.53 148.59 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19c3d2dd-913f-44dc-b226-4fd74baa80e9")
-	)
 	(label "DB_SWDIO"
 		(at 260.35 205.74 90)
 		(effects
@@ -7429,7 +7409,7 @@
 		(uuid "1b022238-f4a3-40cf-8249-254e571d380c")
 	)
 	(label "ENC_B"
-		(at 68.58 170.18 0)
+		(at 68.58 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7588,16 +7568,6 @@
 		)
 		(uuid "4f5f057b-80ed-445a-b9bd-beb023361853")
 	)
-	(label "INT2"
-		(at 68.58 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4fb0a9e0-11d2-4c36-8a5d-8940dbb53cd6")
-	)
 	(label "CAN_RX"
 		(at 208.28 191.77 0)
 		(effects
@@ -7618,16 +7588,6 @@
 		)
 		(uuid "56cebdb8-b620-45c8-a8c3-5f7bd521059a")
 	)
-	(label "CS"
-		(at 49.53 180.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "58c36f56-f3b7-4121-9bba-ade2aed73eee")
-	)
 	(label "PC9"
 		(at 363.22 209.55 0)
 		(effects
@@ -7639,7 +7599,7 @@
 		(uuid "5a637e4e-2daf-42a7-b1e7-993565320787")
 	)
 	(label "CAN_TX"
-		(at 68.58 138.43 0)
+		(at 68.58 118.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7728,16 +7688,6 @@
 		)
 		(uuid "75f95b51-a73c-48d2-8dae-4164384de6a8")
 	)
-	(label "SDO"
-		(at 49.53 170.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "78171f25-28ca-4f69-9b88-02bbfeb82810")
-	)
 	(label "PA9"
 		(at 208.28 186.69 0)
 		(effects
@@ -7797,16 +7747,6 @@
 			(justify right bottom)
 		)
 		(uuid "8a840fab-c7ec-47f3-a6ec-3e99cf8b4700")
-	)
-	(label "SCLK"
-		(at 49.53 158.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8d73affc-b11d-4e61-a98a-1e3733260417")
 	)
 	(label "PC10"
 		(at 172.72 212.09 180)
@@ -7909,7 +7849,7 @@
 		(uuid "a00702ab-91f7-41ee-9fcc-1bb6bf7fc52b")
 	)
 	(label "ENC_A"
-		(at 68.58 160.02 0)
+		(at 68.58 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8624,7 +8564,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 68.58 148.59 90)
+		(at 68.58 128.27 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8634,8 +8574,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e11669c-86e5-4357-ab2e-3d567e6af6b0")
-		(property "Reference" "TP8"
-			(at 65.278 143.51 90)
+		(property "Reference" "TP5"
+			(at 65.278 123.19 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8645,7 +8585,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 65.278 146.05 90)
+			(at 65.278 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8655,7 +8595,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 143.51 0)
+			(at 68.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8666,7 +8606,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 143.51 0)
+			(at 68.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8677,7 +8617,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 68.58 148.59 0)
+			(at 68.58 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8693,7 +8633,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP8")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -9162,83 +9102,6 @@
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
 					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 68.58 128.27 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1a273c01-bf45-48b7-8931-f33886a38514")
-		(property "Reference" "TP4"
-			(at 65.278 123.19 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 65.278 125.73 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 68.58 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6559caf5-3892-414c-8639-822554c0bf5a")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -9822,7 +9685,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 49.53 190.5 90)
+		(at 49.53 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9833,7 +9696,7 @@
 		(fields_autoplaced yes)
 		(uuid "376045b4-cc66-40db-9b40-80ef1846cf31")
 		(property "Reference" "#PWR047"
-			(at 55.88 190.5 0)
+			(at 55.88 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9844,7 +9707,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 53.34 190.5 90)
+			(at 53.34 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9855,7 +9718,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 49.53 190.5 0)
+			(at 49.53 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9866,7 +9729,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 190.5 0)
+			(at 49.53 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9877,7 +9740,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 49.53 190.5 0)
+			(at 49.53 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10069,7 +9932,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f2c7200-b177-4124-8cca-294bcd83354d")
-		(property "Reference" "TP5"
+		(property "Reference" "TP3"
 			(at 46.228 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10128,7 +9991,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP5")
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -10136,7 +9999,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 49.53 190.5 90)
+		(at 49.53 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10146,8 +10009,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f772676-0799-422f-8e3b-4a813b6411af")
-		(property "Reference" "TP14"
-			(at 46.228 185.42 90)
+		(property "Reference" "TP8"
+			(at 46.228 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10157,7 +10020,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 46.228 187.96 90)
+			(at 46.228 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10167,7 +10030,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5015_Micro_Mini"
-			(at 49.53 185.42 0)
+			(at 49.53 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10178,7 +10041,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 185.42 0)
+			(at 49.53 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10189,7 +10052,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 49.53 190.5 0)
+			(at 49.53 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10205,7 +10068,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP14")
+					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -10840,160 +10703,6 @@
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 68.58 118.11 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "50ac9bb3-db8b-45eb-936e-d21d1ed24d29")
-		(property "Reference" "TP2"
-			(at 65.278 113.03 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 65.278 115.57 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 68.58 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6363e4ab-13cf-44c4-94a2-0558b0c8508a")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 49.53 180.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5c75ceab-bef9-4121-ab45-8321ac08d358")
-		(property "Reference" "TP13"
-			(at 46.228 175.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 46.228 177.8 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 49.53 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 49.53 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d10f0bdb-e482-49ee-8688-b689427d52f3")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP13")
 					(unit 1)
 				)
 			)
@@ -11935,83 +11644,6 @@
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
 					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 49.53 148.59 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7b48790d-6f7d-4088-85a0-827b97f9d39c")
-		(property "Reference" "TP7"
-			(at 46.228 143.51 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 46.228 146.05 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 49.53 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 49.53 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "863b49a3-5c08-40fe-8fd7-21175b3f5031")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -13457,7 +13089,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 68.58 160.02 90)
+		(at 68.58 139.7 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13467,8 +13099,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a839cee0-7df3-488c-a8cd-df7449a5c495")
-		(property "Reference" "TP10"
-			(at 65.278 154.94 90)
+		(property "Reference" "TP6"
+			(at 65.278 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13478,7 +13110,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 65.278 157.48 90)
+			(at 65.278 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13488,7 +13120,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 154.94 0)
+			(at 68.58 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13499,7 +13131,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 154.94 0)
+			(at 68.58 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13510,7 +13142,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 68.58 160.02 0)
+			(at 68.58 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13526,7 +13158,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP10")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -13534,7 +13166,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 68.58 138.43 90)
+		(at 68.58 118.11 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13544,8 +13176,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a85ee7ef-9b6a-423b-96dd-14e465dd3b86")
-		(property "Reference" "TP6"
-			(at 65.278 133.35 90)
+		(property "Reference" "TP4"
+			(at 65.278 113.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13555,7 +13187,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 65.278 135.89 90)
+			(at 65.278 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13565,7 +13197,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 133.35 0)
+			(at 68.58 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13576,7 +13208,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 133.35 0)
+			(at 68.58 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13587,7 +13219,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 68.58 138.43 0)
+			(at 68.58 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13603,7 +13235,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP6")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -14005,83 +13637,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 49.53 158.75 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b65669d5-c419-4138-a398-05c5cee9f4b4")
-		(property "Reference" "TP9"
-			(at 46.228 153.67 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 46.228 156.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 49.53 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 49.53 158.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ff20f969-4106-47c2-bf38-ec637eb33058")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 261.62 245.11 0)
 		(mirror y)
@@ -14261,7 +13816,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bcc84db7-50e4-4865-85a1-9118ba245f26")
-		(property "Reference" "TP3"
+		(property "Reference" "TP2"
 			(at 46.228 123.19 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14320,7 +13875,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP3")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -16133,83 +15688,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 49.53 170.18 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e434d6ab-bc89-49bc-a434-e981300b6b5f")
-		(property "Reference" "TP11"
-			(at 46.228 165.1 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 46.228 167.64 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 49.53 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 49.53 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d8a3f038-38c8-47b9-a29b-96b6aec3c330")
-		)
-		(instances
-			(project "two_axis_balancing_carrier_mcu_version"
-				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 228.6 156.21 0)
 		(unit 1)
@@ -17015,7 +16493,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 68.58 170.18 90)
+		(at 68.58 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17025,8 +16503,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f970a62b-1b5f-4b39-b8ee-fddc5d0da747")
-		(property "Reference" "TP12"
-			(at 65.278 165.1 90)
+		(property "Reference" "TP7"
+			(at 65.278 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17036,7 +16514,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 65.278 167.64 90)
+			(at 65.278 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17046,7 +16524,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 68.58 165.1 0)
+			(at 68.58 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17057,7 +16535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 165.1 0)
+			(at 68.58 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17068,7 +16546,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 68.58 170.18 0)
+			(at 68.58 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17084,7 +16562,7 @@
 		(instances
 			(project "two_axis_balancing_carrier_mcu_version"
 				(path "/cc26ec2d-6689-4a8a-a91e-d244c59dc160"
-					(reference "TP12")
+					(reference "TP7")
 					(unit 1)
 				)
 			)

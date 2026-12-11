@@ -10,10 +10,10 @@ Where to buy each part, with current prices and shipping, is in [`BOM.md`](../BO
 | 4 | Belt | GT2 open belt, 6 mm wide (Gates LL-2GT-6 or similar), about 400 mm used | 4 g est | Envelope only |
 | 5 | Slider motor | Pololu 4841, 4.4:1 25D HP 12 V, 48 CPR encoder | 95 g | Yes |
 | 6 | Slider motor driver | TI DRV8874 (16-pin HTSSOP), on the power board in place of the TB6612FNG | – | Part of the power board |
-| 7 | Wheel motor controller | Flipsky Mini FSESC4.20 50 A with heat sink, 67 x 39 x 18.3 mm | 80 g | None exists; envelope block |
+| 7 | Wheel motor controller | Flipsky Mini FSESC4.20 50 A with heat sink, 67 x 39 x 18.3 mm | 80 g | None exists. Drawn from the product photo inside the published overall size, so the proportions are estimates |
 | 8 | Wheel encoder | SmallRobots AS5047P encoder board, 21 x 17 mm, two M2 holes 17 mm apart; SPI on a 6-pin JST SH socket, 3.3 V or 5 V by solder bridge; comes with a cable and one magnet | 2 g est | Yes |
 | 9 | Encoder magnet | Radial Magnets 9049, 6 x 2.5 mm, diametric | 0.5 g | Plain cylinder |
-| 10 | Battery | Ovonic 3S 2200 mAh 35C short, XT60, 75 x 33 x 25 mm (or Zeee 3S 2200 50C shorty, 75 x 34 x 26.5 mm, 137 g) | 139 g | None found; envelope block |
+| 10 | Battery | Ovonic 3S 2200 mAh 35C short, XT60, 75 x 33 x 25 mm (or Zeee 3S 2200 50C shorty, 75 x 34 x 26.5 mm, 137 g) | 139 g | None found. Drawn from the product photo inside the overall size, so the proportions are estimates |
 | 11 | Outboard wheel bearing | 625-2RS, 5 x 16 x 5 mm | 5 g est | Yes |
 | 12 | Slider mass | Steel flat bar 3/4 x 1-1/2 in (1018 cold-finished, or A36), cut 60 mm long | 342 g | Plain block |
 | 13 | Heat-set inserts | M3 x 5.7 mm, CNC Kitchen or ruthex (29 used) | – | – |
@@ -75,4 +75,4 @@ Fasteners are drawn as plain stand-in solids so clearances can be checked; none 
 | D2F limit switch | github.com/VoronDesign/Voron-Hardware | GPL-3.0 |
 | AS5047P encoder board | github.com/runger1101001/Magnetic_Encoders | not stated for this board |
 
-No model was found for the Flipsky VESC, a 3S 2200 mAh pack, or a 200 mm MGN9 rail with true-size holes.
+No model was found for the Flipsky VESC, a 3S 2200 mAh pack, or a 200 mm MGN9 rail with true-size holes. The VESC and the battery in the assembly are my own drawings from product photos; only their overall sizes are real.

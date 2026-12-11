@@ -190,9 +190,12 @@ far side. The roll mass rides on an MGN9H carriage above the wheel and is pulled
 a 200 mm rail by a GT2 belt from the gearmotor. The two boards sit on the top deck, and
 the battery and VESC sit on the shelf below.
 
+The boards are red in the model because I ordered them with red solder mask. The board
+renders above are straight from KiCad, which draws them in its default green.
+
 | File | Contents |
 |---|---|
 | `mechanical/out/robot_v2.step` | The full assembly |
-| `mechanical/out/stl_v2/` | One STL per printed part |
+| `mechanical/out/stl_v2/` | One STL per printed shape. PLA-CF and bumper cap file names end with the number to print |
 | `mechanical/BOM.md` | The mechanical parts, the fasteners, and where each vendor model came from |
 | `mechanical/PRINTING.md` | Materials, print orientation and assembly order |

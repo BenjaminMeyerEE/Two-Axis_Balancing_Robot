@@ -8993,8 +8993,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 29.21 34.29 0)
-		(mirror y)
+		(at 29.21 36.83 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
