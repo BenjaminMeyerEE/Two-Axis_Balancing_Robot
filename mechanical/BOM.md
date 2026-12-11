@@ -19,7 +19,7 @@ This page describes the mechanical parts. Where I buy them and what they cost is
 | 13 | Heat-set inserts | M3 x 5.7 mm, CNC Kitchen or ruthex (29 used) | – | – |
 | 14 | Limit switch | Omron D2F hinge-lever; wired COM to ground and NC to PB5 through the 2-pin JST XH connector J6 on the carrier board (plug housing XHP-2) | 0.5 g | Yes |
 | 15 | Wheel motor | SunnySky X2216 V3, short shaft version, with the prop adapter it ships with (the model assumes a bolt-on adapter with an M5 stud) | 67.5 g | From the Fusion export |
-| – | Boards (my own) | Carrier board rev 2 (bare STM32G474, 50 x 50 mm), power board | 12 / 16 g est | From the KiCad exports |
+| – | Boards (my own) | Carrier board rev 2 (bare STM32G473, 50 x 50 mm), power board | 12 / 16 g est | From the KiCad exports |
 
 ## Notes on specific parts
 
@@ -33,7 +33,7 @@ This page describes the mechanical parts. Where I buy them and what they cost is
 - **VESC sensor port filter.** In the original VESC 4.12 design (Benjamin Vedder's KiCad files) each hall line has a 2.2 kΩ pull-up (R11 to R13), a 10 kΩ series resistor (R8 to R10) and a 4.7 nF capacitor to ground (C5 to C7). The usual mod for an SPI encoder is to remove C5 to C7 and R11 to R13 and bridge R8 to R10. On that board they are in one row on the underside, right behind the sensor connector. Flipsky's layout is different and I couldn't find a labeled picture of the Mini FSESC4.20, so the parts have to be found by tracing from the H1, H2 and H3 pins. Flipsky's own diagram lists the AS5047 on this port, so test it before changing anything.
 - **Encoder choice.** VESC firmware supports both the AS5047P and the TLE5012B on the hall port. The bracket in the model fits the SmallRobots AS5047P board, which had one in stock. A TLE5012 board would need the two pilot holes in the bracket moved. The Makerbase TLE5012B module only outputs ABZ, so it won't work as an SPI encoder.
 - **Motor driver.** The DRV8874 sits on the power board where the TB6612FNG used to be, so the separate Pololu carrier is gone from the model. It is smaller than the TB6612FNG (5.0 x 4.4 mm body) but needs more parts around it: 22 nF between CPH and CPL, 100 nF from VCP to VM, a resistor on IPROPI, a pull-up on nFAULT, a reference voltage on VREF, and ground copper with vias under the thermal pad. The current limit is VREF / (R_IPROPI x 455 µA/A) and the part is rated for 6 A peak.
-- **Carrier board.** The model only has rev 2 (bare STM32G474). It has four M2 mounting holes at KiCad (108.375, 78.425), (108.375, 121.65), (151.625, 121.65) and (151.625, 78.425). The power board mounts on its own four M2 holes.
+- **Carrier board.** The model only has rev 2 (bare STM32G473). It has four M2 mounting holes at KiCad (108.375, 78.425), (108.375, 121.65), (151.625, 121.65) and (151.625, 78.425). The power board mounts on its own four M2 holes.
 - **Battery.** The shelf fits any pack up to 34 mm wide and 26.5 mm tall. A standard-length pack (about 105 x 33 x 24 mm, 180 g) also fits under the same two straps.
 - **Wheel motor.** The X2216 base has four M3 threads that are only 2.8 mm deep, so use M3 x 6 and nothing longer. It has to be the short shaft version, because the model has no shaft on the wheel side, only the adapter bolted to the bell. The lowest KV (880) gives the most torque per amp, so that is the one to get. Check the adapter in the box against the model: M5 stud, about 18 mm long, on a 17 mm flange.
 

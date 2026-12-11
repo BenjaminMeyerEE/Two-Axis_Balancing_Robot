@@ -16,7 +16,7 @@ Run everything from the repo root. `$N` is the image name prefix and `$B` is the
 | `carrier` | `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version.kicad_pcb` |
 | `power` | `hardware/two_axis_balancing_power/two_axis_balancing_power.kicad_pcb` |
 
-The carrier images show rev 2 (bare STM32G474). I no longer render the rev 1 board in
+The carrier images show rev 2 (bare STM32G473). I no longer render the rev 1 board in
 `hardware/two_axis_balancing_carrier/`.
 
 ## 3D renders
