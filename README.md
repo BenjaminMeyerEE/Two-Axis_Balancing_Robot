@@ -111,7 +111,7 @@ $\tau$ acting on the wheel and $-\tau$ on the body, gives the two equations of m
 
 ```math
 \begin{aligned}
-\tau &= \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2 \
+\tau &= \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2 \\
 -\tau &= \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B g l\sin(\phi)
 \end{aligned}
 ```
@@ -119,10 +119,10 @@ $\tau$ acting on the wheel and $-\tau$ on the body, gives the two equations of m
 Collected into matrix form:
 
 ```math
-\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l\cos\phi \ m_B h_w l\cos\phi & m_B l^2 + I_B \end{bmatrix}
-\begin{bmatrix} \ddot\theta \ \ddot\phi \end{bmatrix}
-= \begin{bmatrix} m_B h_w l\sin(\phi)\,\dot\phi^2 \ m_B g l\sin\phi \end{bmatrix}
-+ \begin{bmatrix} 1 \ -1 \end{bmatrix}\tau
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l\cos\phi \\ m_B h_w l\cos\phi & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} m_B h_w l\sin(\phi)\,\dot\phi^2 \\ m_B g l\sin\phi \end{bmatrix}
++ \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
 ```
 
 The off-diagonal term $m_B h_w l\cos\phi$ is the coupling between the wheel and the
