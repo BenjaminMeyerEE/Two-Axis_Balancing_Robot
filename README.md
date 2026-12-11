@@ -10,7 +10,7 @@ the frame is 3D printed.
 ![Electrical architecture](docs/electrical-architecture.drawio.png)
 
 <!-- TODO
-     - the Simulink model and the LQR weight-selection model, once cleaned up
+     - the Simulink model and the LQR weight-selection model, once cleaned up (they go in controls/)
      - fp-lib-table on both boards points at C:/Users/brmey/Downloads (ICM-42688-P on the
        carrier, RPL-1.0-R and the 470 uF capacitor on the power board), so those footprint
        libraries won't resolve on another machine
@@ -46,7 +46,8 @@ made more sense than trying to manage that interaction by hand.
 Right now I'm working on the model itself. That means deriving the equations of motion
 with Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
 discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
-MATLAB.
+MATLAB. The pitch-axis derivation is summarized under
+[Equations of motion](#equations-of-motion).
 
 The carrier board is on rev 2. Rev 1 used a Nucleo-G474RE. Rev 2 drops it and puts a
 bare STM32G474RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
@@ -64,9 +65,71 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
 | `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded |
 | `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
+| `controls/` | The dynamics model and controller design. Holds the derivation now; the MATLAB scripts and the Simulink model will go here too |
+| `controls/derivation/` | Equations of motion, as LaTeX source and PDF |
 | `BOM.md`, `BOM-digikey.csv`, `BOM-lcsc.csv` | Bill of materials with every part, where to order it, prices and shipping |
 | `docs/` | Architecture diagram, board renders, layer plots |
 | `docs/regenerate-images.md` | How to regenerate the renders and layer plots |
+
+## Equations of motion
+
+I derived the pitch-axis model by hand with Lagrangian mechanics. The full working,
+step by step, is in
+[`controls/derivation/derivation.pdf`](controls/derivation/derivation.pdf). This is the
+short version.
+
+The pitch axis is a wheel with the body riding on its axle. It has two coordinates,
+both measured from vertical: the wheel angle $\theta$ and the body angle $\phi$. The
+motor sits between the two, so the angle it turns through is $\psi = \theta - \phi$.
+
+<img src="controls/derivation/pitch-coordinates.png" alt="Pitch-axis coordinates" width="560">
+
+| Symbol | Meaning |
+|---|---|
+| $m_B$, $I_B$ | Mass of the body, and its moment of inertia about its center of mass |
+| $m_w$, $I_w$ | Mass of the wheel, and its moment of inertia about the axle |
+| $h_w$ | Wheel radius, which is also the axle height |
+| $l$ | Distance from the axle to the body's center of mass |
+| $\tau$ | Motor torque on the wheel. The body gets the same torque in the other direction |
+
+The wheel rolls without slipping, so the axle moves $h_w\theta$ along the ground and
+the body's center of mass sits $l\sin\phi$ ahead of it and $l\cos\phi$ above it. That
+gives the kinetic and potential energy:
+
+```math
+T = \tfrac{1}{2}\big[(m_B + m_w)h_w^2 + I_w\big]\dot\theta^2
+  + \tfrac{1}{2}\big[m_B l^2 + I_B\big]\dot\phi^2
+  + m_B h_w l\cos(\phi)\,\dot\theta\dot\phi
+```
+
+```math
+U = m_w g h_w + m_B g\,(l\cos\phi + h_w)
+```
+
+Applying the Euler-Lagrange equation to $\mathcal{L} = T - U$ for each coordinate, with
+$\tau$ acting on the wheel and $-\tau$ on the body, gives the two equations of motion:
+
+```math
+\begin{aligned}
+\tau &= \big[(m_B + m_w)h_w^2 + I_w\big]\ddot\theta + m_B h_w l\cos(\phi)\,\ddot\phi - m_B h_w l\sin(\phi)\,\dot\phi^2 \
+-\tau &= \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m_B g l\sin(\phi)
+\end{aligned}
+```
+
+Collected into matrix form:
+
+```math
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l\cos\phi \ m_B h_w l\cos\phi & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} m_B h_w l\sin(\phi)\,\dot\phi^2 \ m_B g l\sin\phi \end{bmatrix}
++ \begin{bmatrix} 1 \ -1 \end{bmatrix}\tau
+```
+
+The off-diagonal term $m_B h_w l\cos\phi$ is the coupling between the wheel and the
+body. It is why the two can't be tuned as separate loops.
+
+So far this covers the pitch axis. The MATLAB scripts and the Simulink model will go in
+`controls/` next to it.
 
 ## Hardware
 
