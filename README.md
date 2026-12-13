@@ -28,7 +28,7 @@ the frame is 3D printed.
 | Pitch drive | SunnySky X2216 brushless motor via a Flipsky Mini FSESC4.20 (VESC), commanded over CAN |
 | Pitch feedback | AS5047P magnetic encoder, SPI to the VESC |
 | Roll drive | Pololu 25D brushed gearmotor moving a 342 g steel mass along an MGN9 rail by belt, driven by a DRV8874 H-bridge with built-in current sense and current limit |
-| Roll feedback | Quadrature encoder on the gearmotor into the carrier board, plus a limit switch |
+| Roll feedback | Quadrature encoder on the gearmotor into the carrier board, plus a limit switch at each end of the travel |
 | Battery | 3S LiPo, 11.1 V nominal, 2200 mAh |
 | Carrier board | 50 × 50 mm, 4-layer |
 | Power board | 50.0 × 42.9 mm, 4-layer |
@@ -65,8 +65,10 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
 | `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded |
 | `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
-| `controls/` | The dynamics model and controller design. Holds the derivation now; the MATLAB scripts and the Simulink model will go here too |
+| `controls/` | The dynamics model and controller design: the derivation, the MATLAB scripts and the Simulink models |
 | `controls/derivation/` | Equations of motion, as LaTeX source and PDF |
+| `controls/sim/` | `robot_plant.slx`, a Simscape Multibody model of the robot, plant only, for checking the equations of motion against. `geometry/` holds the STLs it displays |
+| `firmware/` | STM32CubeMX project for the carrier board's STM32G473, built with STM32CubeIDE. It has drivers for the IMU, the wheel controller on CAN, the slider motor and its encoder, and the limit switches, with a 1 kHz loop and safety checks around them. The balance controller is not written yet |
 | `BOM.md`, `BOM-digikey.csv`, `BOM-lcsc.csv` | Bill of materials with every part, where to order it, prices and shipping |
 | `docs/` | Architecture diagram, board renders, layer plots |
 | `docs/regenerate-images.md` | How to regenerate the renders and layer plots |
@@ -154,11 +156,11 @@ connected, so the loop can run off data-ready instead of polling. An SN65HVD230 
 120 Ω termination puts the board on the CAN bus to the VESC.
 
 The roll encoder channels come in on `ENC_A` and `ENC_B`, each through a 10 kΩ and
-100 pF filter. The limit switch on the slider has its own connector. The motor commands
-(`MOTOR_PWM`, `MOTOR_DIR`, `MOTOR_NSLEEP`), the motor current reading (`MOTOR_ISENSE`)
-and the battery signals go to and from the power board over a 2×5 IDC ribbon. A 2×8
-header breaks out eleven spare GPIO with 3.3 V, 5 V and ground. There are two status
-LEDs, heartbeat and fault.
+100 pF filter. The two limit switches on the slider are wired in series to their own
+connector. The motor commands (`MOTOR_PWM`, `MOTOR_DIR`, `MOTOR_NSLEEP`), the motor
+current reading (`MOTOR_ISENSE`) and the battery signals go to and from the power board
+over a 2×5 IDC ribbon. A 2×8 header breaks out eleven spare GPIO with 3.3 V, 5 V and
+ground. There are two status LEDs, heartbeat and fault.
 
 | Function | MCU pins |
 |---|---|
@@ -166,7 +168,7 @@ LEDs, heartbeat and fault.
 | IMU interrupts | `PA1` INT1, `PC2` INT2 |
 | CAN | `PA11` RX, `PA12` TX |
 | Roll encoder | `PB6` A, `PB7` B |
-| Limit switch | `PB5` |
+| Limit switches | `PB5` |
 | Roll motor | `PC0` PWM, `PB13` DIR, `PB15` NSLEEP, `PB14` ISENSE (analog) |
 | Battery | `PA0` BAT_LEV (analog), `PC3` BAT_LOW |
 | LEDs | `PC6` heartbeat, `PA8` fault |
@@ -224,7 +226,7 @@ with its signal on the silkscreen.
 | Power | `J2` | IDC 2×5 | To the carrier board |
 | Carrier | `J2` | IDC 2×5 | To the power board |
 | Carrier | `J3` | JST XH, 4-pin | Roll encoder (5 V, GND, `ENC_A`, `ENC_B`) |
-| Carrier | `J6` | JST XH, 2-pin | Slider limit switch (GND, `PB5`) |
+| Carrier | `J6` | JST XH, 2-pin | Slider limit switches, in series (GND, `PB5`) |
 | Carrier | `J1` | JST XH, 4-pin | CAN to the VESC (`CANH`, `CANL`, GND, pin 4 unused) |
 | Carrier | `J4` | STDC14 | Programming and debug with an ST-LINK |
 | Carrier | `J5` | Pin header 2×8 | Spare GPIO, 3.3 V, 5 V, GND |
@@ -245,6 +247,8 @@ never reaches the carrier board. It only sees 5 V.
 | | |
 |---|---|
 | ![Robot assembly, from the back](docs/robot-iso.png) | ![Robot assembly, back view from above](docs/robot-back.png) |
+
+<img src="docs/robot-exploded.png" alt="Exploded view from the same angle as the first picture: the top frame with the deck and boards, the roll mechanism, the lower frame with the shelf, and the wheel mount, each opened up a little, with the small screws left out" width="560">
 
 The frame is 3D printed. The square posts and rails are PLA-CF and are joined by corner
 junctions. The mechanism parts are PETG and the tire is TPU. The wheel sits in the

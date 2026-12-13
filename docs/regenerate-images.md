@@ -2,8 +2,8 @@
 
 The board renders and layer plots in `docs/` are made with `kicad-cli` from the board
 files, so after a layout change I can rebuild them instead of taking new screenshots.
-The architecture diagram is drawn by hand, and `robot-iso.png` and `robot-back.png` come
-from the mechanical model (see the end of this page).
+The architecture diagram is drawn by hand, and the robot pictures come from the
+mechanical model (see the end of this page).
 
 On Windows `kicad-cli` is here:
 
@@ -51,11 +51,12 @@ I left the silkscreen out because KiCad plots it as `#F2EDA1`, which is basicall
 invisible on GitHub's light background. `B.Cu` is not mirrored, so all the layers line
 up with each other.
 
-## Robot render
+## Robot renders
 
 `docs/robot-iso.png` (isometric from the back) and `docs/robot-back.png` (the back, from
 slightly above) are views of the assembly in `mechanical/out/robot_v2.step`, exported
-from the CAD model.
+from the CAD model. `docs/robot-exploded.png` is the same assembly from the iso angle
+with the parts pulled apart and the small screws hidden.
 
 ## Notes
 

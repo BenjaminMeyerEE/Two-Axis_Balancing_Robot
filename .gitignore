@@ -24,3 +24,14 @@ fp-info-cache
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ── MATLAB / Simulink ─────────────────────────────────────────────────
+# Caches Simulink writes when a model runs
+*.slxc
+slprj/
+*.asv
+
+# ── STM32CubeIDE ──────────────────────────────────────────────────────
+# Build output
+firmware/Debug/
+firmware/Release/

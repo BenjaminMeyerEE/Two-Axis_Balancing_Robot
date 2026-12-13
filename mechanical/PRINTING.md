@@ -48,7 +48,7 @@ The four top junctions are the same two parts as the bottom ones, flipped over. 
 
 Every junction has a hex pocket on its inner faces for each of its six M3 nuts.
 
-The bumpers are separate black PETG caps, one on each red junction. Each cap is a 1.6 mm skin around the two outer faces of the junction with a rib on each face. The two post screws go through the cap and hold it on. The ribs stick out 6 mm, further than any screw head, the end-bracket clamps or the limit-switch terminals, so they take the hit when the robot falls over, and I can swap a broken cap without reprinting a junction. The two cap files are mirror images: `a` goes on the four corners that have a brace seat and `b` goes on the other four. On the bottom junctions the sloped side of the ribs faces down, and on the top junctions the cap is flipped.
+The bumpers are separate black PETG caps, one on each red junction. Each cap is a 1.6 mm skin around the two outer faces of the junction with a rib on each face. The two post screws go through the cap and hold it on. The ribs stick out 6 mm, further than any screw head or the end-bracket clamps, so they take the hit when the robot falls over, and I can swap a broken cap without reprinting a junction. The two cap files are mirror images: `a` goes on the four corners that have a brace seat and `b` goes on the other four. On the bottom junctions the sloped side of the ribs faces down, and on the top junctions the cap is flipped.
 
 Four of the junctions have a brace seat on the outer face and the other four are plain. The ones with a seat go at bottom front-right, bottom back-left, top front-left and top back-right. That way one brace crosses the front face and one crosses the back face, leaning opposite ways. The two braces are the same part, so there is only one file for them.
 
@@ -59,36 +59,42 @@ For slicer settings I use 4 walls and 25 to 40 % infill on the brackets, plates 
 | Hole in the model | Meaning |
 |---|---|
 | 3.4 mm | M3 clearance |
-| 4.0 mm | M3 heat-set insert in PETG, hole printed upright: both end brackets and the two encoder-bracket holes in the outboard plate |
+| 4.0 mm | M3 heat-set insert in PETG, hole printed upright: both end brackets, the two encoder-bracket holes in the outboard plate and the four board holes in the encoder bracket |
 | 4.1 mm | M3 heat-set insert in PETG, hole printed lying on its side: the rail-side ends of both axle plates, the carriage end walls and the tension block |
 | 4.2 mm | M3 heat-set insert in PLA-CF: the rail beam. This and the two PETG sizes are the ones that fit best on my hole gauges |
-| 1.73 mm | M2 self-tapping pilot (limit switch, encoder board, the eight board posts on the deck, the two wire-clip bosses on the deck). Scaled from my test with a #8-18 self-tapping screw, which fit a 3.6 mm pilot best |
+| 1.73 mm | M2 self-tapping pilot (limit switches, the eight board posts on the deck, the two wire-clip bosses on the deck). Scaled from my test with a #8-18 self-tapping screw, which fit a 3.6 mm pilot best |
 | 6.6 mm cone, 90° | Countersunk M3 (rail beam, carriage plate, slider-motor pad). Scaled from my test with a countersunk M4, which fit an 8.8 mm cone best |
 | 5.3 mm | M5 clearance |
 | 15.2 / 15.3 mm square | Sockets for the 15 mm tubes |
 
-There are 29 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in the outboard plate for the encoder bracket, 10 in the rail beam, 2 in each end bracket under the beam, 4 in the carriage end walls and 1 in the tension block.
+There are 33 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in the outboard plate for the encoder bracket, 4 in the encoder bracket for the board (pressed in from its flat outer face), 10 in the rail beam, 2 in each end bracket under the beam, 4 in the carriage end walls and 1 in the tension block.
 
 ## Assembly order
 
 1. **Bottom frame.** Four junctions, two long rails and two short rails. Press an M3 nut into every hex pocket on the inside of the junctions first. If one is tight, pull it in with a screw. After that the frame screws only need a hex key. Both axle plates have to go between the long rails before the frame is closed up. The motor-side plate goes on the battery side (+x), and the bearing plate and encoder go on the VESC side.
 2. **Wheel.** Tire onto the hub, hub onto the prop adapter against its washer, then the M5 standoff goes on as the hub nut with threadlocker. The motor bolts to the motor-side plate with four M3 x 6.
-3. **Outboard side.** Shim, then the bearing into the plate. The stainless M5 x 16 with its shim goes through the bearing into the standoff. The magnet cap and magnet go on the screw head, then the encoder bracket and board.
-4. **Shelf, then posts.** The two post screws on each junction go through its bumper cap first. Same for the top junctions in step 8.
+3. **Outboard side.** Two 0.5 mm shims go on the end of the standoff, then the bearing goes into the plate. The stainless M5 x 16 gets one 0.5 mm shim under its head and goes through the bearing into the standoff. The magnet cap and magnet sit on the screw head.
+   - The encoder bracket goes on the plate with two M3 x 12. Their heads sit in counterbores and end up under the board.
+   - Solder the VESC's sensor lead to the encoder board before mounting it: 5V, G, CLK, MISO and CS, plus a jumper from MOSI to 5V. The wires leave from the outer face and get trimmed flush on the sensor side.
+   - The board goes on the bracket with four M3 x 6, sensor facing the magnet and the pad edge down. Its top edge fits into the pocket under the shelf.
+4. **Shelf, then posts.** The two post screws on each junction go through its bumper cap first. Same for the top junctions in step 9.
 5. **Slider motor.** Mount the motor on its bracket before the bracket goes on the posts. The two countersunk screws go in from below through the access holes. The pulley goes on with its hub up, 0.5 mm below the pad.
 6. **Rail and brackets.** Rail onto the beam, carriage onto the rail, beam onto the two end brackets. Then clamp the brackets on the posts so the underside of each bracket is 1 mm above the junction tops.
-7. **Idler and belt.** The M5 x 30 goes down through the tension block, the slotted floor, a 1.5 mm shim, the idler, a 1 mm shim and a nyloc nut.
+7. **Idler and belt.** The M5 x 30 goes down through the tension block, the slotted floor, four 0.5 mm shims, the idler, two 0.5 mm shims and a nyloc nut.
    - Run the belt around both pulleys and clamp the ends at the carriage tab. Butt the two ends together in the middle of the 15 mm clamp so each end has the same length clamped.
    - Press the two M3 nuts into the pockets in the back of the clamp first. The two M3 x 12 go in from the front of the robot through the carriage tab, so nothing has to be held behind the belt.
-   - The limit switch lies flat on top of the idler-side hard stop with its lever toward the carriage, held by two M2 x 10 from above.
    - Set the tension with the M3 screw in the outer face of the bracket, then tighten the M5 nut.
-8. **Deck, top frame and braces.**
+8. **Limit switches and stop pads.** Each end bracket has a seat for a switch next to the carriage, on the side away from the belt. The switch lies flat on the seat, held by two M2 x 10 from above, with the lever toward the carriage and the hinge end of the lever toward the middle of the robot. That makes the two switches mirror images, so one of them is upside down.
+   - The side of the carriage plate slides along the lever, clicks the switch about 66 mm from center and keeps going past it.
+   - Cut two 16 x 15 mm pieces of the 1/8 in neoprene foam and stick one on the face of each hard stop. The carriage hits the pad 69.8 mm from center.
+   - Wire the two switches in series on COM and NC, with one lead going back to J6.
+9. **Deck, top frame and braces.**
    - Screw the wire clip to the underside of the deck with two M2 x 8 from below before the deck goes on. Its channel lines up with the slider rail.
    - Fit the top frame and the deck. The deck screws go up into the top rails.
    - Braces: slide an M3 nut into the slot in each of the four brace seats, from the inboard end with the flats up and down. Lay each brace into its bottom and top seat from outside the frame with the half-laps facing in, and put one M3 x 12 in from outside at each end. Square the frame before tightening them, because after that the braces are what hold it square. If a brace hole doesn't line up with its nut, loosen the junction screws on that face, rack the frame until the screw starts, then tighten everything again.
    - Boards: the carrier board and the power board each sit on four posts on the deck with M2 x 8 screws. They are turned so the ribbon headers face each other, and the XT60 on the power board faces the battery side.
    - Wiring: there are four openings in the deck. The slot behind the carrier board is for the CAN, roll-encoder and limit-switch leads, which plug in along that edge. The opening at the battery end is for the battery lead and the slider-motor power pair, which both go to the power board. The two at the slider-motor end are spare. Under the deck the slider-motor power pair runs from the motor end to the battery end through the wire clip.
-9. **VESC and battery.**
+10. **VESC and battery.**
    - The VESC sits heat sink down on foam tape between the shelf guides, long side fore-aft, with the capacitors and battery leads toward the back and the motor leads toward the front. That puts the CAN, USB and sensor connectors on the outer edge where I can reach them from the side, and keeps the heavy leads pointed away from the tire.
    - Two cable ties go through the shelf slots, one over the capacitors and one over the motor-lead solder pads. Neither one crosses a component.
    - The three wheel-motor leads come up through the 9 x 36 mm slot in the shelf above the fixed end of the motor and run around the front of the wheel to the VESC. The battery feed runs around the back of the wheel. Keep the leads on the outer side of the low walls along the wheel opening so they stay out of the wheel.
@@ -101,8 +107,8 @@ There are 29 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in t
 I checked in the CAD model that a hex key or wrench can get to every screw and nut. Nothing is blocked, but some need a specific tool or have to go in at the right time:
 
 - The 54 nuts in printed pockets (junctions, brace seats and belt clamp) don't need a wrench.
-- These need an L-key instead of a straight driver: the four shelf screws under the end brackets (only 19 mm of room above the head, so use the short arm), the motor-plate and encoder-bracket screws next to the short rails, and the four shelf and deck screws that sit under a diagonal brace.
-- These have to go in before a later part covers them, which the assembly order above already takes care of: the four carriage-plate screws under the steel block, the two slider-motor screws under the pulley, and the axle screw under the magnet cap.
+- These need an L-key instead of a straight driver: the four shelf screws under the end brackets (only 19 mm of room above the head, so use the short arm), three motor-plate screws and two encoder-board screws next to the short rails, and the four shelf and deck screws that sit under a diagonal brace.
+- These have to go in before a later part covers them, which the assembly order above already takes care of: the four carriage-plate screws under the steel block, the two slider-motor screws under the pulley, the axle screw under the magnet cap, and the two encoder-bracket screws under the encoder board.
 
 This needs to be checked again if the frame or the slider changes.
 
