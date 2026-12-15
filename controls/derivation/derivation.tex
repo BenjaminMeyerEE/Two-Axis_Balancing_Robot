@@ -198,4 +198,59 @@ Q_\phi = \big[m_B l^2 + I_B\big]\ddot\phi + m_B h_w l\cos(\phi)\,\ddot\theta - m
 + \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
 \]
 
+
+\subsection{Linearization}
+
+\noindent Finally linearizing:
+\[
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l \\ m_B h_w l & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} 0 \\ m_B g l\,\phi \end{bmatrix}
++ \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
+\]
+\[
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l \\ m_B h_w l & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} 0 & 0 \\ 0 & m_B g l \end{bmatrix}
+\begin{bmatrix} \theta \\ \phi \end{bmatrix}
++ \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
+\]
+
+\section{Roll Axis}
+
+\subsection{Coordinates}
+
+Roll $[x_s,\ \gamma]$\\
+$x_s$: Slider position\\
+$\gamma$: Roll angle
+
+\begin{center}
+\begin{tikzpicture}[scale=1.9,>=Stealth]
+  % crown center C=(0,1.6), r_c=1.6, gamma=25 deg
+  \draw[thick] (-1.504,1.053) arc[start angle=200,end angle=395,radius=1.6];
+  \draw[thick] (-2.1,0) -- (2.1,0);
+  \fill (0,0) circle (1.5pt) node[below=2pt] {$P_c$};
+  \draw[dashed,gray] (0,0) -- (0,3.2);
+  \draw[very thick] (0.676,0.150) -- (-0.740,3.186);
+  \filldraw[fill=white] (0,1.6) circle (1.6pt);
+  \node[right=4pt] at (0,1.6) {$C$};
+  \draw[dashed,gray] (0,1.6) -- (1.311,2.518);
+  \node[above left=0pt] at (0.655,2.109) {$r_c$};
+  \draw (0,2.350) arc[start angle=90,end angle=115,radius=0.75];
+  \node at (-0.119,2.137) {$\gamma$};
+  \draw[dashed,gray] (-0.507,2.688) -- (0,2.688);
+  \node[above] at (-0.254,2.688) {$d_f$};
+  \draw[dashed] (-1.238,2.954) -- (0.257,3.651);
+  \fill (-0.740,3.186) circle (1.2pt);
+  \fill (0.257,3.651) circle (1.8pt) node[right=2pt] {$m_s$};
+  \node at (-0.326,3.600) {$x_s$};
+  \fill (-0.507,2.688) circle (1.8pt);
+  \draw (-0.190,1.511) -- (-0.272,1.473) -- (-0.779,2.561) -- (-0.697,2.599);
+  \node at (-0.707,1.932) {$h_f$};
+  \draw (-0.553,1.342) -- (-0.634,1.304) -- (-1.374,2.890) -- (-1.292,2.928);
+  \node at (-1.185,2.013) {$h_s$};
+  \node[left=3pt] at (-0.558,2.796) {$m_f$};
+\end{tikzpicture}
+\end{center}
+
 \end{document}

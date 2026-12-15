@@ -46,12 +46,12 @@ made more sense than trying to manage that interaction by hand.
 Right now I'm working on the model itself. That means deriving the equations of motion
 with Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
 discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
-MATLAB. The pitch-axis derivation is summarized under
-[Equations of motion](#equations-of-motion).
+MATLAB. The pitch-axis derivation is done and summarized under
+[Equations of motion](#equations-of-motion). The roll axis is in progress.
 
 The carrier board is on rev 2. Rev 1 used a Nucleo-G474RE. Rev 2 drops it and puts a
 bare STM32G473RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
-50 × 50 mm. The rev 1 project is kept in the repository for reference. I reworked the
+50 × 50 mm. The rev 1 project is kept in the repository for reference only. It will not be built, and it does not work with the current power board, because its ribbon is still wired for the old TB6612FNG driver. I reworked the
 power board at the same time and changed the roll motor driver from a TB6612FNG to a
 DRV8874, which adds a current reading and a built-in current limit.
 
@@ -63,7 +63,7 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `hardware/two_axis_balancing_carrier_mcu_version/two_axis_balancing_carrier_mcu_version/bom/` | Interactive BOM for the carrier board (`ibom.html`) |
 | `hardware/two_axis_balancing_power/` | Power board KiCad project |
 | `hardware/two_axis_balancing_power/lib/` | DRV8874 symbol, footprint and 3D model |
-| `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded |
+| `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded and not built. Its ribbon pinout does not match the current power board |
 | `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
 | `controls/` | The dynamics model and controller design: the derivation, the MATLAB scripts and the Simulink models |
 | `controls/derivation/` | Equations of motion, as LaTeX source and PDF |
@@ -130,8 +130,28 @@ Collected into matrix form:
 The off-diagonal term $m_B h_w l\cos\phi$ is the coupling between the wheel and the
 body. It is why the two can't be tuned as separate loops.
 
-So far this covers the pitch axis. The MATLAB scripts and the Simulink model will go in
-`controls/` next to it.
+Linearized about upright:
+
+```math
+\begin{bmatrix} (m_B + m_w)h_w^2 + I_w & m_B h_w l \\ m_B h_w l & m_B l^2 + I_B \end{bmatrix}
+\begin{bmatrix} \ddot\theta \\ \ddot\phi \end{bmatrix}
+= \begin{bmatrix} 0 & 0 \\ 0 & m_B g l \end{bmatrix}
+\begin{bmatrix} \theta \\ \phi \end{bmatrix}
++ \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
+```
+
+The roll axis is in progress. Its two coordinates are the slider position $x_s$ and the
+roll angle $\gamma$. The tire's crown rolls on the ground as an arc of radius $r_c$
+about its center $C$.
+
+<img src="controls/derivation/roll-coordinates.png" alt="Roll-axis coordinates" width="400">
+
+| Symbol | Meaning |
+|---|---|
+| $m_f$ | Mass of everything except the slider, wheel included |
+| $m_s$ | Mass of the slider |
+| $r_c$ | Crown radius, which is also the height of $C$ |
+| $h_f$, $h_s$ | Distance along the body from $C$ to the frame's and the slider's center of mass |
 
 ## Hardware
 
