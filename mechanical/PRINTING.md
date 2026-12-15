@@ -118,4 +118,4 @@ This needs to be checked again if the frame or the slider changes.
 - The MGN9 rail has to be 200 mm long with its end holes 10 mm from each end.
 - The model has a 1.0 mm air gap between the encoder magnet and the sensor. If the VESC reports the field as too weak or too strong, shim the bracket legs.
 - The tire crown is the last thing to settle. I'll pick it after weighing the finished robot.
-- The carriage plate needs a reprint. The four insert holes for the steel strap, in the tops of the end walls, sit only about 0.3 mm from the outer face, and they blew out on the first print. Next version: slightly thicker end walls, and the four holes go straight through for an M3 nut instead of an insert.
+- The carriage plate needs a reprint. The four insert holes for the steel strap, in the tops of the end walls, sit only about 0.3 mm from the outer face, and they blew out on the first print. Thickening the end walls outward would cost slider travel, so the strap needs another way of fastening.
