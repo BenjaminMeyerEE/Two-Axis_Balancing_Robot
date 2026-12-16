@@ -1,3 +1,6 @@
 docs/carrier-*.png filter=lfs diff=lfs merge=lfs -text
 docs/power-*.png filter=lfs diff=lfs merge=lfs -text
 docs/robot-*.png filter=lfs diff=lfs merge=lfs -text
+mechanical/out/*.step filter=lfs diff=lfs merge=lfs -text
+*.stl filter=lfs diff=lfs merge=lfs -text
+docs/electrical-architecture.drawio.png filter=lfs diff=lfs merge=lfs -text
