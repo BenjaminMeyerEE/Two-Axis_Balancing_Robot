@@ -1,6 +1,6 @@
 # Bill of materials
 
-This is everything needed to build one robot, grouped by where I order it. I buy from Amazon first and DigiKey second, and only use other sellers for parts those two don't have or where they are clearly cheaper. I looked up the prices on 2026-12-08 for delivery to Wisconsin. Shipping is listed per order and sales tax is 5.5 %.
+This is everything needed to build one robot, grouped by where I order it. I buy from Amazon first and DigiKey second, and only use other sellers for parts those two don't have or where they are clearly cheaper. I looked up the prices on 2026-12-08 for delivery to Wisconsin. Shipping is listed per order and sales tax is 5.5 %, except on the DigiKey order, where I used the tax from its order preview.
 
 A note on the prices:
 
@@ -14,7 +14,7 @@ A note on the prices:
 |---|---|---|---|---|---|---|
 | Amazon | Mechanical parts, fasteners, wiring | $201.34 | $33.29 | - | $12.90 | $247.53 |
 | Individually sourced | Screws, nuts and single connectors bought by the piece | $23.85 | - | - | - | $23.85 |
-| DigiKey | Roll motor, connectors and the board parts | $112.17 | $4.99 | - | $6.44 | $123.60 |
+| DigiKey | Roll motor, connectors and the board parts | $112.19 | $18.44 | est. $5.85 | $8.05 | $144.53 |
 | Makerspace | Filament for the printed parts, charged per gram | $27.40 | - | - | - | $27.40 |
 | Already bought | Wheel motor controller, Flipsky Mini FSESC4.20 50 A | | | | | $80.00 |
 | Already bought | Wheel motor, SunnySky X2216 V3, 880 KV, short shaft | | | | | est. $27.00 |
@@ -22,9 +22,9 @@ A note on the prices:
 | Already bought | Microcontroller and IMU, from LCSC | | | | | $54.28 |
 | Already bought | Both bare boards from JLCPCB, 5 of each, red solder mask | | | | | $69.30 |
 | Already bought | Debug probe, STLINK-V3MINIE | | | | | $26.38 |
-| **Total** | | | | | | **about $690** |
+| **Total** | | | | | | **about $710** |
 
-So far I've spent $265.39 and have about $420 left to order.
+So far I've spent $265.39 and have about $440 left to order.
 
 Filament is charged by the gram at the university makerspace, and the weights are estimated from the part volumes. I already have the workshop supplies, the charger, the crimp tool and some of the board parts, so those are listed at the end and are not in the total.
 
@@ -96,13 +96,13 @@ These are bought one or a few at a time, so they are not in the Amazon order. Th
 
 ## DigiKey
 
-Subtotal is $112.17 before tax plus $4.99 shipping. That is USPS Ground Advantage, the cheapest rate DigiKey lists (FedEx or UPS Ground is $8.49). The same list is in [`BOM-digikey.csv`](BOM-digikey.csv), which can be uploaded to a DigiKey cart. All the prices in this table are from DigiKey's pages and everything was in stock. I buy one extra of every cheap part.
+Subtotal is $112.19 before tax. Shipping is $18.44: $8.49 for UPS Ground from DigiKey and $9.95 that Pololu charges to send the motor and the driver board. DigiKey also adds an estimated $5.85 in tariffs and $8.05 in sales tax, so the order comes to $144.53. These are the numbers from DigiKey's order preview on 2026-12-16. The same list is in [`BOM-digikey.csv`](BOM-digikey.csv), which can be uploaded to a DigiKey cart. Everything in the table was in stock. I buy one extra of every cheap part.
 
 | Where used | Part | Manufacturer part | DigiKey part | Need | Buy | Each | Line |
 |---|---|---|---|---|---|---|---|
 | Carrier C4 C6 | Capacitor 2.2 uF 25 V X5R 0805 | CL21A225KAFNNNE | [1276-1763-1-ND](https://www.digikey.com/en/products/result?keywords=1276-1763-1-ND) | 2 | 10 | $0.08 | $0.80 |
 | Carrier C7 | Capacitor 470 pF 50 V X7R 0603 | CL10B471KB8NNNC | [1276-1094-1-ND](https://www.digikey.com/en/products/result?keywords=1276-1094-1-ND) | 1 | 10 | $0.032 | $0.32 |
-| Carrier C8 | Capacitor 4.7 uF 25 V X5R 0805 | CL21A475KAQNNNE | [1276-CL21A475KAQNNNECT-ND](https://www.digikey.com/en/products/result?keywords=1276-CL21A475KAQNNNECT-ND) | 1 | 10 | $0.072 | $0.72 |
+| Carrier C8 | Capacitor 4.7 uF 25 V X5R 0805 | CL21A475KAQNNNE | [1276-CL21A475KAQNNNECT-ND](https://www.digikey.com/en/products/result?keywords=1276-CL21A475KAQNNNECT-ND) | 1 | 5 | $0.13 | $0.65 |
 | Carrier C18 C19 | Capacitor 12 pF 50 V C0G 0603 | CL10C120JB8NNNC | [1276-1254-1-ND](https://www.digikey.com/en/products/result?keywords=1276-1254-1-ND) | 2 | 10 | $0.029 | $0.29 |
 | Carrier C21 C22 | Capacitor 100 pF 50 V C0G 0603 | CL10C101JB8NNNC | [1276-1008-1-ND](https://www.digikey.com/en/products/result?keywords=1276-1008-1-ND) | 2 | 10 | $0.033 | $0.33 |
 | Power C9 | Capacitor 22 nF 50 V X7R 0603 | CL10B223KB8NNNC | [1276-1104-1-ND](https://www.digikey.com/en/products/result?keywords=1276-1104-1-ND) | 1 | 10 | $0.037 | $0.37 |
@@ -112,7 +112,7 @@ Subtotal is $112.17 before tax plus $4.99 shipping. That is USPS Ground Advantag
 | Carrier R1 | Resistor 120 ohm 1 % 0603 | RMCF0603FT120R | [RMCF0603FT120RCT-ND](https://www.digikey.com/en/products/result?keywords=RMCF0603FT120RCT-ND) | 1 | 10 | $0.021 | $0.21 |
 | Carrier R2 | Resistor 47 ohm 1 % 0603 | RC0603FR-0747RL | [311-47.0HRCT-ND](https://www.digikey.com/en/products/result?keywords=311-47.0HRCT-ND) | 1 | 10 | $0.028 | $0.28 |
 | Power R14 | Resistor 2.7 k 1 % 0603 | RC0603FR-072K7L | [311-2.70KHRCT-ND](https://www.digikey.com/en/products/result?keywords=311-2.70KHRCT-ND) | 1 | 10 | $0.028 | $0.28 |
-| Power R4 | Resistor 5.9 k 1 % 0603 | RC0603FR-075K9L | [311-5.90KHRCT-ND](https://www.digikey.com/en/products/result?keywords=311-5.90KHRCT-ND) | 1 | 10 | $0.03 | $0.30 |
+| Power R4 | Resistor 5.9 k 1 % 0603 | ERJ-3EKF5901V | [P5.90KHCT-ND](https://www.digikey.com/en/products/result?keywords=P5.90KHCT-ND) | 1 | 10 | $0.039 | $0.39 |
 | Power R12 R16 | Resistor 15 k 1 % 0603 | RMCF0603FT15K0 | [RMCF0603FT15K0CT-ND](https://www.digikey.com/en/products/result?keywords=RMCF0603FT15K0CT-ND) | 2 | 10 | $0.021 | $0.21 |
 | Power R2 R9 | Resistor 220 k 1 % 0603 | RC0603FR-07220KL | [311-220KHRCT-ND](https://www.digikey.com/en/products/result?keywords=311-220KHRCT-ND) | 2 | 10 | $0.028 | $0.28 |
 | Power R6 | Resistor 1.62 M 1 % 0603 | RC0603FR-071M62L | [13-RC0603FR-071M62LCT-ND](https://www.digikey.com/en/products/result?keywords=13-RC0603FR-071M62LCT-ND) | 1 | 10 | $0.028 | $0.28 |
@@ -137,10 +137,11 @@ Subtotal is $112.17 before tax plus $4.99 shipping. That is USPS Ground Advantag
 
 - J4 is a plain 2 x 7 through-hole header with 1.27 mm pitch. C21 is only 0.35 mm from the footprint, so a shrouded header doesn't fit. Mark pin 1 on the board so the probe goes in the right way.
 - The schematic calls for a 3 A fuse rated at 16 V. The 3 A parts in this size come in 6 V or 24 V, so I picked the 24 V one.
-- Capacitors and resistors are bought in tens. The price break at ten makes ten cost about the same as three.
-- DigiKey sells the Pololu motor as a marketplace item that ships from Pololu, so there may be a separate shipping charge in the cart. It is the same price at pololu.com.
+- Capacitors and resistors are bought in tens. The price break at ten makes ten cost about the same as three. The 4.7 uF capacitor is the exception: DigiKey had five in stock, so I bought five.
+- The 5.9 k resistor is a Panasonic part because the Yageo one I picked first (RC0603FR-075K9L) was on backorder.
+- DigiKey sells the Pololu motor as a marketplace item that ships from Pololu, and Pololu charges its own shipping on top of DigiKey's. It is the same price at pololu.com.
 - The DRV8874 was out of stock everywhere as a loose chip. Pololu's DRV8874 carrier board (item 4035) has the same chip in the same HTSSOP-16 package, so I'm buying that and moving the chip to the power board with hot air. It ships from Pololu with the roll motor.
-- DigiKey marks some parts as "tariff may apply" and only shows the amount in the cart, so the total could come out a little higher.
+- DigiKey marks some parts as "tariff may apply" and only shows the amount in the cart. The tariff figure above is the estimate from the order preview.
 
 ## LCSC
 
