@@ -42,16 +42,16 @@ This page describes the mechanical parts. Where I buy them and what they cost is
 
 | Qty | Item | Used for |
 |---|---|---|
-| 52 | M3 x 25 socket-head | Junctions to posts and rails (48), end-bracket pinch bolts (4) |
+| 56 | M3 x 25 socket-head | Junctions to posts and rails (48), end-bracket pinch bolts (4), steel strap down through the carriage end walls (4) |
 | 16 | M3 x 25 button-head | Shelf and deck to the rails |
 | 9 | M3 x 20 socket-head | Axle plates through the long rails (8), belt tension screw (1) |
 | 8 | M3 x 12 socket-head | Belt clamp (2), diagonal braces (4), encoder bracket (2) |
-| 14 | M3 x 8 socket-head | Rail to beam (10), steel strap (4) |
+| 10 | M3 x 8 socket-head | Rail to beam |
 | 8 | M3 x 6 socket-head | Wheel motor to its plate (4), encoder board (4) |
 | 4 | M3 x 10 countersunk | Beam ends into the brackets |
 | 2 | M3 x 8 countersunk | Slider motor, from below |
 | 4 | M3 x 6 countersunk | Carriage plate to the MGN9H block (not longer: the block threads are 3 mm deep) |
-| 58 | M3 nut | 54 of them sit in printed pockets: 48 in the junctions, four in the brace seats, two in the belt clamp. The other four are on the end-bracket pinch bolts |
+| 62 | M3 nut | 58 of them sit in printed pockets or slots: 48 in the junctions, four in the brace seats, two in the belt clamp and four under the carriage end walls for the strap screws. The other four are on the end-bracket pinch bolts |
 | 16 | M3 nyloc nut | |
 | 4 | M2 x 10 self-tapping | Limit switches (2 each) |
 | 10 | M2 x 8 self-tapping | Carrier board (4) and power board (4) to the deck posts; wire clip under the deck (2) |

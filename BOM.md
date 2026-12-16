@@ -12,8 +12,8 @@ A note on the prices:
 
 | Order | What | Items | Shipping | Import duty | Tax | Total |
 |---|---|---|---|---|---|---|
-| Amazon | Mechanical parts, fasteners, wiring | $201.14 | - | - | $11.06 | $212.20 |
-| Individually sourced | Screws, nuts and single connectors bought by the piece | $23.45 | - | - | - | $23.45 |
+| Amazon | Mechanical parts, fasteners, wiring | $201.34 | $33.29 | - | $12.90 | $247.53 |
+| Individually sourced | Screws, nuts and single connectors bought by the piece | $23.85 | - | - | - | $23.85 |
 | DigiKey | Roll motor, connectors and the board parts | $112.17 | $4.99 | - | $6.44 | $123.60 |
 | Makerspace | Filament for the printed parts, charged per gram | $27.40 | - | - | - | $27.40 |
 | Already bought | Wheel motor controller, Flipsky Mini FSESC4.20 50 A | | | | | $80.00 |
@@ -22,9 +22,9 @@ A note on the prices:
 | Already bought | Microcontroller and IMU, from LCSC | | | | | $54.28 |
 | Already bought | Both bare boards from JLCPCB, 5 of each, red solder mask | | | | | $69.30 |
 | Already bought | Debug probe, STLINK-V3MINIE | | | | | $26.38 |
-| **Total** | | | | | | **about $650** |
+| **Total** | | | | | | **about $690** |
 
-So far I've spent $265.39 and have about $390 left to order.
+So far I've spent $265.39 and have about $420 left to order.
 
 Filament is charged by the gram at the university makerspace, and the weights are estimated from the part volumes. I already have the workshop supplies, the charger, the crimp tool and some of the board parts, so those are listed at the end and are not in the total.
 
@@ -32,19 +32,19 @@ The microcontroller and the IMU came from LCSC because none of the authorized di
 
 ## Amazon
 
-Subtotal is $201.14 before tax with free shipping. These are the prices in my cart on 2026-12-12. Items without a link are listed by the name of the Amazon listing.
+Subtotal is $201.34 before tax plus $33.29 shipping. Most of it ships free, but three items come from other sellers who charge delivery: the belt ($20.00), the steel bar ($8.00) and the battery straps ($5.29). These are the prices in my cart on 2026-12-14. Items without a link are listed by the name of the Amazon listing.
 
 ### Mechanical parts
 
 | Item | Listing | You get | Price | Notes |
 |---|---|---|---|---|
-| Linear rail, MGN9, 200 mm, with one MGN9H carriage | [ReliaBot MGN9 rail](https://www.amazon.com/dp/B07ZJMK891) | 1 rail + 1 carriage | $18.79 | Pick the 200 mm and MGN9H options. The listing also has the shorter MGN9C carriage. $17.85 with the coupon |
+| Linear rail, MGN9, 200 mm, with one MGN9H carriage | [ReliaBot MGN9 rail](https://www.amazon.com/dp/B07ZJMK891) | 1 rail + 1 carriage | $18.99 | Pick the 200 mm and MGN9H options. The listing also has the shorter MGN9C carriage, which does not fit the carriage plate |
 | Drive pulley, GT2 20 tooth, 4 mm bore, 6 mm belt | [WINSINN GT2 20T 4 mm bore](https://www.amazon.com/dp/B07CXSSGF8) | 5 | $5.99 | One needed. Pick the 20 Tooth 4mm Bore option |
 | Idler, GT2 20 tooth, toothed, 5 mm bore, with bearings | FBHDZVV GT2 20T idler, 18 mm across and 8.5 mm tall | 5 | $7.99 | One needed. Pick the option with the 5 mm bore |
 | Belt, GT2 open, 6 mm wide | [Gates LL-2GT 6 mm belt](https://www.amazon.com/dp/B0894Q7FVG) | 2 m | $13.76 | About 400 mm needed |
 | Battery, 3S 2200 mAh LiPo, short pack, XT60 | [Ovonic 3S 2200 mAh 35C, 2-pack](https://www.amazon.com/dp/B08R72ZF6N) | 2 | $34.99 | 75 x 33 x 25 mm, 139 g. One needed, one spare. $33.24 with the coupon |
 | Slider mass, steel flat bar 3/4 x 1-1/2 in | 1018 cold rolled steel bar, 0.75 x 1.5 in, 6 in long | 6 in | $6.07 | Cut off 60 mm |
-| Heat-set inserts, M3 x 5.7 mm | [ruthex RX-M3x5.7](https://www.amazon.com/dp/B08BCRZZS3) | 100 | $9.99 | 33 needed |
+| Heat-set inserts, M3 x 5.7 mm | [ruthex RX-M3x5.7](https://www.amazon.com/dp/B08BCRZZS3) | 100 | $9.99 | 29 needed |
 | Wheel encoder board, AS5047P | [Autoro AS5047P encoder module](https://www.amazon.com/dp/B0H15G7NPX) | 1 | $11.99 | 32 x 32 mm with M3 holes. It has no cable. The magnet is in the DigiKey order and the VESC's own sensor lead is soldered to its pads |
 | Stop pads, closed-cell neoprene foam, 1/8 in thick, self-adhesive | YUNFOOK neoprene foam sheets, 4 x 4 x 1/8 in, adhesive back | 8 sheets | $7.19 | Two 16 x 15 mm pieces are cut from one sheet, one for the face of each hard stop. Pick the 1/8 in thickness. The foam is soft, so a hard hit squashes it most of the way down |
 
@@ -74,24 +74,24 @@ Subtotal is $201.14 before tax with free shipping. These are the prices in my ca
 
 ## Individually sourced hardware
 
-These are bought one or a few at a time, so they are not in the Amazon order. The common screws and plain nuts are $0.10 each at the makerspace. Prices marked est. are my estimates for the single parts. The Buy column includes a few spares. Subtotal is $23.45.
+These are bought one or a few at a time, so they are not in the Amazon order. The common screws and plain nuts are $0.10 each at the makerspace. Prices marked est. are my estimates for the single parts. The Buy column includes a few spares. Subtotal is $23.85.
 
 | Item | Need | Buy | Cost | Where it goes |
 |---|---|---|---|---|
-| M3 x 25 socket-head | 52 | 55 | $5.50 | Junctions to posts and rails (48), end-bracket pinch bolts (4) |
+| M3 x 25 socket-head | 56 | 59 | $5.90 | Junctions to posts and rails (48), end-bracket pinch bolts (4), steel strap (4) |
 | M3 x 20 socket-head | 9 | 10 | $1.00 | Axle plates through the long rails (8), belt tension screw (1) |
 | M3 x 12 socket-head | 8 | 9 | $0.90 | Belt clamp (2), diagonal braces (4), encoder bracket (2) |
-| M3 x 8 socket-head | 14 | 16 | $1.60 | Rail to beam (10), steel strap (4) |
+| M3 x 8 socket-head | 10 | 12 | $1.20 | Rail to beam |
 | M3 x 6 socket-head | 8 | 9 | $0.90 | Wheel motor to its plate (4), encoder board (4) |
 | M3 x 25 button-head | 16 | 18 | $1.80 | Shelf and deck to the rails |
-| M3 nut, plain | 58 | 62 | $6.20 | 48 in the junctions, four in the brace seats, two in the belt clamp, four on the end-bracket pinch bolts |
+| M3 nut, plain | 62 | 66 | $6.60 | 48 in the junctions, four in the brace seats, two in the belt clamp, four under the carriage end walls for the strap screws, four on the end-bracket pinch bolts |
 | M5 x 16 socket-head, A2 stainless | 1 | 1 | est. $0.75 | Axle screw through the bearing. It has to be stainless because it sits next to the encoder magnet |
 | M5 x 30 socket-head | 1 | 1 | est. $0.50 | Idler axle |
 | M5 nyloc nut | 1 | 1 | est. $0.30 | Idler |
 | XT60 plug, pin side, solder-cup type | 1 | 2 | est. $3.00 | J1 on the power board. The second goes on the VESC's battery leads if they arrive bare |
 | JST PH 2.0 mm lead, 4-pin, pre-crimped | 1 | 1 | est. $1.00 | CAN lead to the VESC. Measure the VESC's socket first. See the notes under Amazon |
 
-- 54 of the 58 M3 nuts sit in printed pockets sized for standard nuts (5.5 mm across the flats, 2.4 mm thick). Try one nut in a junction pocket before buying the rest. If it doesn't fit, [this DIN 934 pack](https://www.amazon.com/dp/B00DGB3EYY) lists those dimensions.
+- 58 of the 62 M3 nuts sit in printed pockets and slots sized for standard nuts (5.5 mm across the flats, 2.4 mm thick). Try one nut in a junction pocket before buying the rest. If it doesn't fit, [this DIN 934 pack](https://www.amazon.com/dp/B00DGB3EYY) lists those dimensions.
 - The M3 nyloc nuts, the countersunk screws, the self-tapping screws and the thin M5 shims are in the Amazon list.
 
 ## DigiKey

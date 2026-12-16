@@ -24,7 +24,7 @@ I used PETG for anything that gets clamped, flexes or sits next to a motor. PLA-
 | Junction with the brace seat, `PLA-CF_red_x4_junction_with_brace_seat` | 4 | Base down, post socket up | None (sockets bridge 15 mm; the nut slot in the seat bridges 2.7 mm) |
 | Plain junction, `PLA-CF_red_x4_junction_plain` | 4 | Base down, post socket up | None |
 | Bumper cap, `PETG_black_x4_bumper_cap_a` and `PETG_black_x4_bumper_cap_b` (mirror images) | 4 + 4 | Standing on its edge the way it sits on a bottom junction, sloped side of the ribs down. It stands on a 1.6 mm wide L, so use a brim | None (the ribs have 45° undersides) |
-| Shelf, `PLA-CF_red_x1_shelf` | 1 | Flat, VESC guides, lead guards and strap loops up | None (the strap loops bridge 17 mm) |
+| Shelf, `PLA-CF_red_x1_shelf` | 1 | Flat, VESC guides, lead guards and strap loops up | From the build plate only: under the 1.2 mm relief for the wheel motor on the underside, which is open toward the wheel opening, and a thin strip in the encoder-board pocket. Without them the slicer warns about a floating cantilever. The strap loops bridge 17 mm and get none |
 | Deck, `PETG_black_x1_deck` | 1 | Flat, board posts and ribs up | None |
 | Diagonal brace (229 mm), `PETG_black_x2_diagonal_brace` | 2 | Flat on its outer face, so the half-laps at the ends are open upward. It lies diagonally in the file and takes 190 x 143 mm of bed | None |
 | Wire clip, `PETG_black_x1_wire_clip` | 1 | Standing on an end face, so the hook shape lies flat on the bed | None |
@@ -59,15 +59,16 @@ For slicer settings I use 4 walls and 25 to 40 % infill on the brackets, plates 
 | Hole in the model | Meaning |
 |---|---|
 | 3.4 mm | M3 clearance |
+| 3.6 mm | The four strap-screw holes down through the carriage end walls. They are a little oversize and sit 0.3 mm further out than the strap's own holes, which keeps 0.95 mm of plastic between each hole and the steel |
 | 4.0 mm | M3 heat-set insert in PETG, hole printed upright: both end brackets, the two encoder-bracket holes in the outboard plate and the four board holes in the encoder bracket |
-| 4.1 mm | M3 heat-set insert in PETG, hole printed lying on its side: the rail-side ends of both axle plates, the carriage end walls and the tension block |
+| 4.1 mm | M3 heat-set insert in PETG, hole printed lying on its side: the rail-side ends of both axle plates and the tension block |
 | 4.2 mm | M3 heat-set insert in PLA-CF: the rail beam. This and the two PETG sizes are the ones that fit best on my hole gauges |
 | 1.73 mm | M2 self-tapping pilot (limit switches, the eight board posts on the deck, the two wire-clip bosses on the deck). Scaled from my test with a #8-18 self-tapping screw, which fit a 3.6 mm pilot best |
 | 6.6 mm cone, 90° | Countersunk M3 (rail beam, carriage plate, slider-motor pad). Scaled from my test with a countersunk M4, which fit an 8.8 mm cone best |
 | 5.3 mm | M5 clearance |
 | 15.2 / 15.3 mm square | Sockets for the 15 mm tubes |
 
-There are 33 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in the outboard plate for the encoder bracket, 4 in the encoder bracket for the board (pressed in from its flat outer face), 10 in the rail beam, 2 in each end bracket under the beam, 4 in the carriage end walls and 1 in the tension block.
+There are 29 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in the outboard plate for the encoder bracket, 4 in the encoder bracket for the board (pressed in from its flat outer face), 10 in the rail beam, 2 in each end bracket under the beam and 1 in the tension block. The carriage plate has none. Its first version had four in the tops of the end walls for the steel strap, but those holes were only about 0.3 mm from the outer face and the walls around them didn't print.
 
 ## Assembly order
 
@@ -80,6 +81,7 @@ There are 33 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in t
 4. **Shelf, then posts.** The two post screws on each junction go through its bumper cap first. Same for the top junctions in step 9.
 5. **Slider motor.** Mount the motor on its bracket before the bracket goes on the posts. The two countersunk screws go in from below through the access holes. The pulley goes on with its hub up, 0.5 mm below the pad.
 6. **Rail and brackets.** Rail onto the beam, carriage onto the rail, beam onto the two end brackets. Then clamp the brackets on the posts so the underside of each bracket is 1 mm above the junction tops.
+   - The steel block sits on the carriage plate between the end walls, with the strap across the top. Slide an M3 nut, corner first, into the slot under each end of each end wall. The slots open on the end faces of the plate. Then put the four M3 x 25 down through the strap and the walls into the nuts.
 7. **Idler and belt.** The M5 x 30 goes down through the tension block, the slotted floor, four 0.5 mm shims, the idler, two 0.5 mm shims and a nyloc nut.
    - Run the belt around both pulleys and clamp the ends at the carriage tab. Butt the two ends together in the middle of the 15 mm clamp so each end has the same length clamped.
    - Press the two M3 nuts into the pockets in the back of the clamp first. The two M3 x 12 go in from the front of the robot through the carriage tab, so nothing has to be held behind the belt.
@@ -106,7 +108,7 @@ There are 33 heat-set inserts: 4 in the rail-side end of each axle plate, 2 in t
 
 I checked in the CAD model that a hex key or wrench can get to every screw and nut. Nothing is blocked, but some need a specific tool or have to go in at the right time:
 
-- The 54 nuts in printed pockets (junctions, brace seats and belt clamp) don't need a wrench.
+- The 58 nuts in printed pockets and slots (junctions, brace seats, belt clamp and the carriage end walls) don't need a wrench.
 - These need an L-key instead of a straight driver: the four shelf screws under the end brackets (only 19 mm of room above the head, so use the short arm), three motor-plate screws and two encoder-board screws next to the short rails, and the four shelf and deck screws that sit under a diagonal brace.
 - These have to go in before a later part covers them, which the assembly order above already takes care of: the four carriage-plate screws under the steel block, the two slider-motor screws under the pulley, the axle screw under the magnet cap, and the two encoder-bracket screws under the encoder board.
 
@@ -118,4 +120,4 @@ This needs to be checked again if the frame or the slider changes.
 - The MGN9 rail has to be 200 mm long with its end holes 10 mm from each end.
 - The model has a 1.0 mm air gap between the encoder magnet and the sensor. If the VESC reports the field as too weak or too strong, shim the bracket legs.
 - The tire crown is the last thing to settle. I'll pick it after weighing the finished robot.
-- The carriage plate needs a reprint. The four insert holes for the steel strap, in the tops of the end walls, sit only about 0.3 mm from the outer face, and they blew out on the first print. Thickening the end walls outward would cost slider travel, so the strap needs another way of fastening.
+- The carriage plate needs a reprint. The four insert holes for the steel strap, in the tops of the end walls, sit only about 0.3 mm from the outer face, and they blew out on the first print. Thickening the end walls outward would cost slider travel, so the strap needs another way of fastening. The new plate file does that with four M3 x 25 screws that go down through the end walls into nuts under them, so it has no inserts.
