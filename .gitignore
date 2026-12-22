@@ -30,6 +30,9 @@ desktop.ini
 *.slxc
 slprj/
 *.asv
+# Copies Simulink leaves behind after an autosave or a restore
+*.slx.autosave
+*.slx.original
 
 # ── STM32CubeIDE ──────────────────────────────────────────────────────
 # Build output
