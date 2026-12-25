@@ -153,6 +153,16 @@ about its center $C$.
 | $r_c$ | Crown radius, which is also the height of $C$ |
 | $h_f$, $h_s$ | Distance along the body from $C$ to the frame's and the slider's center of mass |
 
+With $+y$ to the left and $x_s$ positive along $+y$, the crown rolls without slipping, so
+$C$ sits at $(r_c\gamma,\ r_c)$. The frame's center of mass is $h_f$ up the body from
+$C$, and the slider is $h_s$ up the body and $x_s$ along the rail:
+
+```math
+\vec{r}_f = \begin{bmatrix} r_c\gamma + h_f\sin\gamma \\ r_c + h_f\cos\gamma \end{bmatrix}
+\qquad
+\vec{r}_s = \begin{bmatrix} r_c\gamma + h_s\sin\gamma + x_s\cos\gamma \\ r_c + h_s\cos\gamma - x_s\sin\gamma \end{bmatrix}
+```
+
 ## Hardware
 
 Both boards are 4-layer. Every copper layer below is plotted from the top and

@@ -243,14 +243,40 @@ $\gamma$: Roll angle
   \draw[dashed] (-1.238,2.954) -- (0.257,3.651);
   \fill (-0.740,3.186) circle (1.2pt);
   \fill (0.257,3.651) circle (1.8pt) node[right=2pt] {$m_s$};
-  \node at (-0.326,3.600) {$x_s$};
+  \node at (-0.326,3.600) {$-x_s$};
   \fill (-0.507,2.688) circle (1.8pt);
   \draw (-0.190,1.511) -- (-0.272,1.473) -- (-0.779,2.561) -- (-0.697,2.599);
   \node at (-0.707,1.932) {$h_f$};
   \draw (-0.553,1.342) -- (-0.634,1.304) -- (-1.374,2.890) -- (-1.292,2.928);
   \node at (-1.185,2.013) {$h_s$};
   \node[left=3pt] at (-0.558,2.796) {$m_f$};
+  % axes
+  \draw[->] (1.55,3.35) -- (1.05,3.35) node[left] {$+\hat y$};
+  \draw[->] (1.55,3.35) -- (1.55,3.85) node[above] {$+\hat z$};
 \end{tikzpicture}
 \end{center}
+
+\subsection{Positions}
+
+\begin{align*}
+C_z &= r_c \\
+C_y &= 2\pi r_c \frac{\gamma}{2\pi} = r_c\gamma
+\end{align*}
+\begin{align*}
+z_f &= r_c + h_f\cos\gamma \\
+d_f &= r_c\gamma + h_f\sin\gamma
+\end{align*}
+\[
+\vec{r}_c = \begin{bmatrix} r_c\gamma \\ r_c \end{bmatrix}
+\qquad
+\vec{r}_f = \begin{bmatrix} r_c\gamma + h_f\sin\gamma \\ r_c + h_f\cos\gamma \end{bmatrix}
+\]
+\begin{align*}
+S_z &= r_c + h_s\cos\gamma - x_s\sin\gamma \\
+S_y &= r_c\gamma + h_s\sin\gamma + x_s\cos\gamma
+\end{align*}
+\[
+\vec{r}_s = \begin{bmatrix} r_c\gamma + h_s\sin\gamma + x_s\cos\gamma \\ r_c + h_s\cos\gamma - x_s\sin\gamma \end{bmatrix}
+\]
 
 \end{document}
