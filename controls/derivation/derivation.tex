@@ -315,4 +315,22 @@ S_y &= r_c\gamma + h_s\sin\gamma + x_s\cos\gamma
 |\dot{\vec{r}}_s|^2 &= \dot\gamma^2\big[r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma\big] + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s + r_c\cos\gamma\big]
 \end{align*}
 
+\subsection{Kinetic Energy}
+
+\begin{align*}
+T &= \tfrac{1}{2}m_f|\dot{\vec{r}}_f|^2 + \tfrac{1}{2}m_s|\dot{\vec{r}}_s|^2 + \tfrac{1}{2}I_f\dot\gamma^2 + \tfrac{1}{2}I_s\dot\gamma^2 \\
+&= \tfrac{1}{2}m_f|\dot{\vec{r}}_f|^2 + \tfrac{1}{2}m_s|\dot{\vec{r}}_s|^2 + \tfrac{1}{2}(I_f + I_s)\,\dot\gamma^2 \\
+&= \tfrac{1}{2}m_f\big(r_c^2\dot\gamma^2 + h_f^2\dot\gamma^2 + 2h_fr_c\cos(\gamma)\,\dot\gamma^2\big) \\
+&\quad + \tfrac{1}{2}m_s\Big(\dot\gamma^2\big[r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma\big] + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s + r_c\cos\gamma\big]\Big) \\
+&\quad + \tfrac{1}{2}(I_f + I_s)\,\dot\gamma^2 \\
+&= \tfrac{1}{2}\big[m_f(r_c^2 + h_f^2 + 2h_fr_c\cos\gamma) + m_s(r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma) + I_f + I_s\big]\dot\gamma^2 \\
+&\quad + \tfrac{1}{2}\big[m_s\big]\dot x_s^2 + \big[m_s(h_s + r_c\cos\gamma)\big]\dot\gamma\,\dot x_s
+\end{align*}
+
+\subsection{Potential Energy}
+
+\[
+U = m_f g\,(r_c + h_f\cos\gamma) + m_s g\,(r_c + h_s\cos\gamma - x_s\sin\gamma)
+\]
+
 \end{document}

@@ -152,6 +152,7 @@ about its center $C$.
 | $m_s$ | Mass of the slider |
 | $r_c$ | Crown radius, which is also the height of $C$ |
 | $h_f$, $h_s$ | Distance along the body from $C$ to the frame's and the slider's center of mass |
+| $I_f$, $I_s$ | Roll moment of inertia of the frame (wheel included) and of the slider, each about its own center of mass |
 
 With $+y$ to the left and $x_s$ positive along $+y$, the crown rolls without slipping, so
 $C$ sits at $(r_c\gamma,\ r_c)$. The frame's center of mass is $h_f$ up the body from
@@ -168,6 +169,21 @@ The slider picks up its own $\dot x_s^2$ and a coupling to the roll rate:
 
 ```math
 |\dot{\vec r}_s|^2 = \dot\gamma^2\big[r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma\big] + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s + r_c\cos\gamma\big]
+```
+
+The frame (with the wheel) and the slider both turn at $\dot\gamma$, with moments of
+inertia $I_f$ and $I_s$ about their own centers of mass. That gives the kinetic and
+potential energy:
+
+```math
+\begin{aligned}
+T &= \tfrac{1}{2}\big[m_f(r_c^2 + h_f^2 + 2h_fr_c\cos\gamma) + m_s(r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma) + I_f + I_s\big]\dot\gamma^2 \\
+&\quad + \tfrac{1}{2}m_s\dot x_s^2 + m_s(h_s + r_c\cos\gamma)\,\dot\gamma\,\dot x_s
+\end{aligned}
+```
+
+```math
+U = m_f g\,(r_c + h_f\cos\gamma) + m_s g\,(r_c + h_s\cos\gamma - x_s\sin\gamma)
 ```
 
 ## Hardware
