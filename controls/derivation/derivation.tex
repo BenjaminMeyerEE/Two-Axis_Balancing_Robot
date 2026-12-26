@@ -279,4 +279,40 @@ S_y &= r_c\gamma + h_s\sin\gamma + x_s\cos\gamma
 \vec{r}_s = \begin{bmatrix} r_c\gamma + h_s\sin\gamma + x_s\cos\gamma \\ r_c + h_s\cos\gamma - x_s\sin\gamma \end{bmatrix}
 \]
 
+\subsection{Velocities}
+
+\[
+\dot{\vec{r}}_c = \begin{bmatrix} r_c\dot\gamma \\ 0 \end{bmatrix}
+\qquad
+\dot{\vec{r}}_f = \begin{bmatrix} r_c\dot\gamma + h_f\cos(\gamma)\,\dot\gamma \\ -h_f\sin(\gamma)\,\dot\gamma \end{bmatrix}
+\]
+\[
+\dot{\vec{r}}_s = \begin{bmatrix} r_c\dot\gamma + h_s\cos(\gamma)\,\dot\gamma + \dot x_s\cos\gamma - x_s\sin(\gamma)\,\dot\gamma \\ -h_s\sin(\gamma)\,\dot\gamma - \dot x_s\sin\gamma - x_s\cos(\gamma)\,\dot\gamma \end{bmatrix}
+\]
+
+\subsection{Speeds Squared}
+
+\[
+|\dot{\vec{r}}_c|^2 = r_c^2\dot\gamma^2
+\]
+\begin{align*}
+|\dot{\vec{r}}_f|^2 &= \big(r_c\dot\gamma + h_f\cos(\gamma)\,\dot\gamma\big)^2 + \big(-h_f\sin(\gamma)\,\dot\gamma\big)^2 \\
+&= r_c^2\dot\gamma^2 + h_f^2\cos^2(\gamma)\,\dot\gamma^2 + 2h_fr_c\cos(\gamma)\,\dot\gamma^2 + h_f^2\sin^2(\gamma)\,\dot\gamma^2 \\
+|\dot{\vec{r}}_f|^2 &= r_c^2\dot\gamma^2 + h_f^2\dot\gamma^2 + 2h_fr_c\cos(\gamma)\,\dot\gamma^2
+\end{align*}
+\[
+\dot{\vec{r}}_s = \begin{bmatrix} \dot\gamma\,(r_c + h_s\cos\gamma - x_s\sin\gamma) + \dot x_s\cos\gamma \\ \dot\gamma\,(-h_s\sin\gamma - x_s\cos\gamma) - \dot x_s\sin\gamma \end{bmatrix}
+\]
+\begin{align*}
+|\dot{\vec{r}}_s|^2 &= \big(\dot\gamma\,(r_c + h_s\cos\gamma - x_s\sin\gamma) + \dot x_s\cos\gamma\big)^2 + \big(\dot\gamma\,(-h_s\sin\gamma - x_s\cos\gamma) - \dot x_s\sin\gamma\big)^2 \\
+&= \dot\gamma^2(r_c + h_s\cos\gamma - x_s\sin\gamma)^2 + \dot x_s^2\cos^2\gamma + 2\dot\gamma\,\dot x_s\cos\gamma\,(r_c + h_s\cos\gamma - x_s\sin\gamma) \\
+&\quad + \dot\gamma^2(-h_s\sin\gamma - x_s\cos\gamma)^2 + \dot x_s^2\sin^2\gamma - 2\dot\gamma\,\dot x_s\sin\gamma\,(-h_s\sin\gamma - x_s\cos\gamma) \\
+&= \dot\gamma^2\big[(r_c + h_s\cos\gamma - x_s\sin\gamma)^2 + (-h_s\sin\gamma - x_s\cos\gamma)^2\big] + \dot x_s^2\big[\cos^2\gamma + \sin^2\gamma\big] \\
+&\quad + 2\dot\gamma\,\dot x_s\big[-\sin\gamma\,(-h_s\sin\gamma - x_s\cos\gamma) + \cos\gamma\,(r_c + h_s\cos\gamma - x_s\sin\gamma)\big] \\
+&= \dot\gamma^2\big[r_c^2 + h_s^2\cos^2\gamma + x_s^2\sin^2\gamma - 2r_cx_s\sin\gamma + 2r_ch_s\cos\gamma \\
+&\qquad - 2h_sx_s\cos\gamma\sin\gamma + h_s^2\sin^2\gamma + x_s^2\cos^2\gamma + 2h_sx_s\sin\gamma\cos\gamma\big] \\
+&\quad + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s\sin^2\gamma + x_s\sin\gamma\cos\gamma + r_c\cos\gamma + h_s\cos^2\gamma - x_s\sin\gamma\cos\gamma\big] \\
+|\dot{\vec{r}}_s|^2 &= \dot\gamma^2\big[r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma\big] + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s + r_c\cos\gamma\big]
+\end{align*}
+
 \end{document}

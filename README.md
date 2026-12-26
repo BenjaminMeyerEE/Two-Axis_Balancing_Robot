@@ -163,6 +163,13 @@ $C$, and the slider is $h_s$ up the body and $x_s$ along the rail:
 \vec{r}_s = \begin{bmatrix} r_c\gamma + h_s\sin\gamma + x_s\cos\gamma \\ r_c + h_s\cos\gamma - x_s\sin\gamma \end{bmatrix}
 ```
 
+Differentiating and squaring, the frame's speed has the same form as the pitch body's.
+The slider picks up its own $\dot x_s^2$ and a coupling to the roll rate:
+
+```math
+|\dot{\vec r}_s|^2 = \dot\gamma^2\big[r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma\big] + \dot x_s^2 + 2\dot\gamma\,\dot x_s\big[h_s + r_c\cos\gamma\big]
+```
+
 ## Hardware
 
 Both boards are 4-layer. Every copper layer below is plotted from the top and
