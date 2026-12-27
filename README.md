@@ -10,7 +10,6 @@ the frame is 3D printed.
 ![Electrical architecture](docs/electrical-architecture.drawio.png)
 
 <!-- TODO
-     - the Simulink model and the LQR weight-selection model, once cleaned up (they go in controls/)
      - fp-lib-table on both boards points at C:/Users/brmey/Downloads (ICM-42688-P on the
        carrier, RPL-1.0-R and the 470 uF capacitor on the power board), so those footprint
        libraries won't resolve on another machine
@@ -35,20 +34,20 @@ the frame is 3D printed.
 
 ## Status
 
-Both custom PCBs are laid out and routed. The mechanical design is modeled in CAD and
-not built yet.
+Both custom PCBs are laid out and routed. The mechanical design is modeled in CAD, and
+I'm printing and assembling it now.
 
 I simulated the pitch axis in Simulink first, and that's what pushed me away from PID
 and toward LQR. Wheel position and tilt are coupled through the dynamics, so tuning
 them as separate loops meant the two kept fighting each other. Full state feedback
 made more sense than trying to manage that interaction by hand.
 
-Right now I'm working on the model itself. That means deriving the equations of motion
-with Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
-discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
-MATLAB. The pitch-axis derivation is done and summarized under
-[Equations of motion](#equations-of-motion), and the roll-axis derivation is done through
-its linear state-space model.
+The equations of motion are derived for both axes with Lagrangian mechanics and
+linearized about the upright equilibrium. They are summarized under
+[Equations of motion](#equations-of-motion). The pitch controller is an LQR with
+Bryson's rule setting the cost weights. Right now I'm tuning it in simulation, by
+pushing the Simscape model of the robot and finding the biggest push it recovers from.
+The roll controller is next. Neither controller is in the firmware yet.
 
 The carrier board is on rev 2. Rev 1 used a Nucleo-G474RE. Rev 2 drops it and puts a
 bare STM32G473RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
@@ -68,7 +67,7 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
 | `controls/` | The dynamics model and controller design: the derivation, the MATLAB scripts and the Simulink models |
 | `controls/derivation/` | Equations of motion, as LaTeX source and PDF, plus scans of the handwritten notes |
-| `controls/sim/` | `robot_plant.slx`, a Simscape Multibody model of the robot, plant only, for checking the equations of motion against. `geometry/` holds the STLs it displays |
+| `controls/sim/` | The Simscape Multibody model of the robot and the pitch controller design. `robot_plant_block.slx` is the plant, and both models use it: `robot_plant.slx` is the plant alone, for checking the equations of motion against, and `robot_balance.slx` puts the pitch LQR and tilt estimator around it. `MATLAB_Derivation.m` builds the pitch state-space model and the LQR gain. `Push_Test.m` runs push tests on the balance model, using `pushSweep.m`, `variableSweep.m` and `lqrWith.m`. `geometry/` holds the STLs the plant displays |
 | `firmware/` | STM32CubeMX project for the carrier board's STM32G473, built with STM32CubeIDE. It has drivers for the IMU, the wheel controller on CAN, the slider motor and its encoder, and the limit switches, with a 1 kHz loop and safety checks around them. The balance controller is not written yet |
 | `BOM.md`, `BOM-digikey.csv`, `BOM-lcsc.csv` | Bill of materials with every part, where to order it, prices and shipping |
 | `docs/` | Architecture diagram, board renders, layer plots |
