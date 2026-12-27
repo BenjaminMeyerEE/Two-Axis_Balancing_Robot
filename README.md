@@ -67,7 +67,7 @@ DRV8874, which adds a current reading and a built-in current limit.
 | `hardware/two_axis_balancing_carrier/` | Carrier board rev 1 (Nucleo-G474RE), superseded and not built. Its ribbon pinout does not match the current power board |
 | `mechanical/` | Assembly STEP, printable STLs, mechanical parts and printing notes |
 | `controls/` | The dynamics model and controller design: the derivation, the MATLAB scripts and the Simulink models |
-| `controls/derivation/` | Equations of motion, as LaTeX source and PDF |
+| `controls/derivation/` | Equations of motion, as LaTeX source and PDF, plus scans of the handwritten notes |
 | `controls/sim/` | `robot_plant.slx`, a Simscape Multibody model of the robot, plant only, for checking the equations of motion against. `geometry/` holds the STLs it displays |
 | `firmware/` | STM32CubeMX project for the carrier board's STM32G473, built with STM32CubeIDE. It has drivers for the IMU, the wheel controller on CAN, the slider motor and its encoder, and the limit switches, with a 1 kHz loop and safety checks around them. The balance controller is not written yet |
 | `BOM.md`, `BOM-digikey.csv`, `BOM-lcsc.csv` | Bill of materials with every part, where to order it, prices and shipping |
@@ -78,8 +78,10 @@ DRV8874, which adds a current reading and a built-in current limit.
 
 I derived both axis models by hand with Lagrangian mechanics. The full working,
 step by step, is in
-[`controls/derivation/derivation.pdf`](controls/derivation/derivation.pdf). This is the
-short version.
+[`controls/derivation/derivation.pdf`](controls/derivation/derivation.pdf), and scans of
+the handwritten notes are in
+[`controls/derivation/handwritten-notes.pdf`](controls/derivation/handwritten-notes.pdf).
+This is the short version.
 
 The pitch axis is a wheel with the body riding on its axle. It has two coordinates,
 both measured from vertical: the wheel angle $\theta$ and the body angle $\phi$. The
