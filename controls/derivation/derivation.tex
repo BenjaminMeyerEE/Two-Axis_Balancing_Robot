@@ -392,4 +392,41 @@ Q_\gamma = 0 &= \Big(\frac{\partial J}{\partial\gamma}\dot\gamma + \frac{\partia
 &\quad - m_fgh_f\sin\gamma - m_sg(h_s\sin\gamma + x_s\cos\gamma)
 \end{align*}
 
+\subsection{Linearization}
+
+\noindent Linearizing:
+\begin{align*}
+Q_\gamma &= \big[m_f(r_c + h_f)^2 + m_s(r_c + h_s)^2 + I_f + I_s\big]\ddot\gamma + m_s(r_c + h_s)\,\ddot x_s \\
+&\quad - (m_fh_f + m_sh_s)\,g\,\gamma - m_sg\,x_s \\
+&= 0
+\end{align*}
+
+\noindent Substituting $\ddot x_s = a_s$ \& solving for $\ddot\gamma$:
+\begin{align*}
+Q_\gamma &= J_0\,\ddot\gamma + m_s(r_c + h_s)\,a_s - (m_fh_f + m_sh_s)\,g\,\gamma - m_sg\,x_s \\
+\ddot\gamma &= \frac{-m_s(r_c + h_s)\,a_s + (m_fh_f + m_sh_s)\,g\,\gamma + m_sg\,x_s}{J_0}
+\end{align*}
+\[
+J_0 = m_f(r_c + h_f)^2 + m_s(r_c + h_s)^2 + I_f + I_s
+\]
+
+\subsection{State Space}
+
+\[
+\dot{x} = Ax + Ba_s
+\]
+\[
+\begin{bmatrix} \dot x_s \\ \dot\gamma \\ \ddot x_s \\ \ddot\gamma \end{bmatrix}
+=
+\begin{bmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 \\
+\dfrac{m_sg}{J_0} & \dfrac{g(m_fh_f + m_sh_s)}{J_0} & 0 & 0
+\end{bmatrix}
+\begin{bmatrix} x_s \\ \gamma \\ \dot x_s \\ \dot\gamma \end{bmatrix}
++
+\begin{bmatrix} 0 \\ 0 \\ 1 \\ -\dfrac{m_s(r_c + h_s)}{J_0} \end{bmatrix} a_s
+\]
+
 \end{document}

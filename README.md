@@ -47,7 +47,8 @@ Right now I'm working on the model itself. That means deriving the equations of 
 with Lagrangian mechanics, linearizing about the upright equilibrium, and designing a
 discrete-time LQR with Bryson's rule setting the cost weights. That work is all in
 MATLAB. The pitch-axis derivation is done and summarized under
-[Equations of motion](#equations-of-motion). The roll axis is in progress.
+[Equations of motion](#equations-of-motion), and the roll-axis derivation is done through
+its linear state-space model.
 
 The carrier board is on rev 2. Rev 1 used a Nucleo-G474RE. Rev 2 drops it and puts a
 bare STM32G473RET6 directly on the board, which shrinks it from 101.6 × 92.9 mm to
@@ -75,7 +76,7 @@ DRV8874, which adds a current reading and a built-in current limit.
 
 ## Equations of motion
 
-I derived the pitch-axis model by hand with Lagrangian mechanics. The full working,
+I derived both axis models by hand with Lagrangian mechanics. The full working,
 step by step, is in
 [`controls/derivation/derivation.pdf`](controls/derivation/derivation.pdf). This is the
 short version.
@@ -140,7 +141,7 @@ Linearized about upright:
 + \begin{bmatrix} 1 \\ -1 \end{bmatrix}\tau
 ```
 
-The roll axis is in progress. Its two coordinates are the slider position $x_s$ and the
+The roll axis has two coordinates: the slider position $x_s$ and the
 roll angle $\gamma$. The tire's crown rolls on the ground as an arc of radius $r_c$
 about its center $C$.
 
@@ -200,6 +201,26 @@ F &= m_s\ddot x_s + m_s(h_s + r_c\cos\gamma)\,\ddot\gamma - m_s x_s\dot\gamma^2 
   - m_f g h_f\sin\gamma - m_s g(h_s\sin\gamma + x_s\cos\gamma)
 \end{aligned}
 ```
+
+The slider is driven by an inner loop on its encoder, so the roll controller commands the
+slider's acceleration $a_s = \ddot x_s$ directly and the slider equation only sizes the
+motor. Linearizing the roll equation about upright and solving for $\ddot\gamma$, with
+state $x = [x_s,\ \gamma,\ \dot x_s,\ \dot\gamma]$:
+
+```math
+\dot x =
+\begin{bmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 \\
+\frac{m_s g}{J_0} & \frac{g(m_f h_f + m_s h_s)}{J_0} & 0 & 0
+\end{bmatrix} x
++ \begin{bmatrix} 0 \\ 0 \\ 1 \\ -\frac{m_s(r_c + h_s)}{J_0} \end{bmatrix} a_s
+\qquad
+J_0 = m_f(r_c + h_f)^2 + m_s(r_c + h_s)^2 + I_f + I_s
+```
+
+$J_0$ is the robot's moment of inertia about the contact point when upright.
 
 ## Hardware
 
