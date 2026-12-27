@@ -333,4 +333,63 @@ T &= \tfrac{1}{2}m_f|\dot{\vec{r}}_f|^2 + \tfrac{1}{2}m_s|\dot{\vec{r}}_s|^2 + \
 U = m_f g\,(r_c + h_f\cos\gamma) + m_s g\,(r_c + h_s\cos\gamma - x_s\sin\gamma)
 \]
 
+\subsection{Lagrangian}
+
+\[
+\mathcal{L} = T - U
+\]
+
+\noindent Abbreviating coefficients, with $J$ and $K$ the $\dot\gamma^2$ and $\dot\gamma\dot x_s$ brackets of $T$:
+\begin{align*}
+J &= m_f(r_c^2 + h_f^2 + 2h_fr_c\cos\gamma) + m_s(r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma) + I_f + I_s \\
+K &= m_s(h_s + r_c\cos\gamma)
+\end{align*}
+\[
+\mathcal{L} = \tfrac{1}{2}J\dot\gamma^2 + \tfrac{1}{2}m_s\dot x_s^2 + K\dot\gamma\dot x_s - m_fg(r_c + h_f\cos\gamma) - m_sg(r_c + h_s\cos\gamma - x_s\sin\gamma)
+\]
+
+\subsection{Euler--Lagrange: $x_s$}
+
+\begin{align*}
+\frac{\partial\mathcal{L}}{\partial x_s} &= \tfrac{1}{2}\frac{\partial J}{\partial x_s}\dot\gamma^2 - \frac{\partial U}{\partial x_s} \\
+&= \tfrac{1}{2}m_s(2x_s - 2r_c\sin\gamma)\,\dot\gamma^2 - m_sg(-\sin\gamma) \\
+&= \big[m_sx_s - m_sr_c\sin\gamma\big]\dot\gamma^2 + m_sg\sin\gamma
+\end{align*}
+\begin{align*}
+\frac{\partial\mathcal{L}}{\partial\dot x_s} &= m_s\dot x_s + K\dot\gamma \\
+\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot x_s} &= m_s\ddot x_s + \frac{dK}{d\gamma}\dot\gamma\,\dot\gamma + K\ddot\gamma \\
+&= m_s\ddot x_s - m_sr_c\sin(\gamma)\,\dot\gamma^2 + m_s(h_s + r_c\cos\gamma)\,\ddot\gamma
+\end{align*}
+\begin{align*}
+Q_{x_s} &= \frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot x_s} - \frac{\partial\mathcal{L}}{\partial x_s} \\
+&= m_s\ddot x_s - m_sr_c\sin(\gamma)\,\dot\gamma^2 + m_s(h_s + r_c\cos\gamma)\,\ddot\gamma - \big(m_sx_s - m_sr_c\sin\gamma\big)\dot\gamma^2 - m_sg\sin\gamma \\
+&= m_s\ddot x_s + m_s(h_s + r_c\cos\gamma)\,\ddot\gamma - m_sx_s\dot\gamma^2 - m_sg\sin\gamma
+\end{align*}
+
+\subsection{Euler--Lagrange: $\gamma$}
+
+\begin{align*}
+\frac{\partial\mathcal{L}}{\partial\gamma} &= \tfrac{1}{2}\frac{\partial J}{\partial\gamma}\dot\gamma^2 + \frac{\partial K}{\partial\gamma}\dot\gamma\dot x_s - \frac{\partial U}{\partial\gamma} \\[4pt]
+\frac{\partial J}{\partial\gamma} &= -2m_fh_fr_c\sin\gamma - 2m_s(r_ch_s\sin\gamma + r_cx_s\cos\gamma) \\
+\frac{\partial K}{\partial\gamma} &= -m_sr_c\sin\gamma \\
+\frac{\partial U}{\partial\gamma} &= -m_fgh_f\sin\gamma - m_sg(h_s\sin\gamma + x_s\cos\gamma) \\[4pt]
+\frac{\partial\mathcal{L}}{\partial\gamma} &= -\big[m_fh_fr_c\sin\gamma + m_s(r_ch_s\sin\gamma + r_cx_s\cos\gamma)\big]\dot\gamma^2 - m_sr_c\sin(\gamma)\,\dot\gamma\dot x_s \\
+&\quad + m_fgh_f\sin\gamma + m_sg(h_s\sin\gamma + x_s\cos\gamma)
+\end{align*}
+\begin{align*}
+\frac{\partial\mathcal{L}}{\partial\dot\gamma} &= J\dot\gamma + K\dot x_s \\
+\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot\gamma} &= \dot J\dot\gamma + J\ddot\gamma + \dot K\dot x_s + K\ddot x_s \\
+&= \Big(\frac{\partial J}{\partial\gamma}\dot\gamma + \frac{\partial J}{\partial x_s}\dot x_s\Big)\dot\gamma + J\ddot\gamma + \Big(\frac{\partial K}{\partial\gamma}\dot\gamma + \frac{\partial K}{\partial x_s}\dot x_s\Big)\dot x_s + K\ddot x_s \\
+&= \Big(\frac{\partial J}{\partial\gamma}\dot\gamma + \frac{\partial J}{\partial x_s}\dot x_s\Big)\dot\gamma + J\ddot\gamma + \frac{\partial K}{\partial\gamma}\dot\gamma\dot x_s + K\ddot x_s
+\end{align*}
+\begin{align*}
+Q_\gamma = 0 &= \Big(\frac{\partial J}{\partial\gamma}\dot\gamma + \frac{\partial J}{\partial x_s}\dot x_s\Big)\dot\gamma + J\ddot\gamma + \frac{\partial K}{\partial\gamma}\dot\gamma\dot x_s + K\ddot x_s - \tfrac{1}{2}\frac{\partial J}{\partial\gamma}\dot\gamma^2 - \frac{\partial K}{\partial\gamma}\dot\gamma\dot x_s + \frac{\partial U}{\partial\gamma} \\
+&= \tfrac{1}{2}\frac{\partial J}{\partial\gamma}\dot\gamma^2 + \frac{\partial J}{\partial x_s}\dot x_s\dot\gamma + J\ddot\gamma + K\ddot x_s + \frac{\partial U}{\partial\gamma} \\
+&= \big[m_f(r_c^2 + h_f^2 + 2h_fr_c\cos\gamma) + m_s(r_c^2 + h_s^2 + x_s^2 + 2r_ch_s\cos\gamma - 2r_cx_s\sin\gamma) + I_f + I_s\big]\ddot\gamma \\
+&\quad + m_s(h_s + r_c\cos\gamma)\,\ddot x_s \\
+&\quad - \big[m_fh_fr_c\sin\gamma + m_sr_c(h_s\sin\gamma + x_s\cos\gamma)\big]\dot\gamma^2 \\
+&\quad + 2m_s(x_s - r_c\sin\gamma)\,\dot x_s\dot\gamma \\
+&\quad - m_fgh_f\sin\gamma - m_sg(h_s\sin\gamma + x_s\cos\gamma)
+\end{align*}
+
 \end{document}

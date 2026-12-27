@@ -186,6 +186,21 @@ T &= \tfrac{1}{2}\big[m_f(r_c^2 + h_f^2 + 2h_fr_c\cos\gamma) + m_s(r_c^2 + h_s^2
 U = m_f g\,(r_c + h_f\cos\gamma) + m_s g\,(r_c + h_s\cos\gamma - x_s\sin\gamma)
 ```
 
+Calling the $\dot\gamma^2$ bracket of $T$ $J$ (the robot's moment of inertia about the
+contact point) and the $\dot\gamma\dot x_s$ bracket $K = m_s(h_s + r_c\cos\gamma)$, the
+Euler-Lagrange equations give the two equations of motion. The belt force $F$ acts between
+the slider and the frame, so it only shows up in the slider equation:
+
+```math
+\begin{aligned}
+F &= m_s\ddot x_s + m_s(h_s + r_c\cos\gamma)\,\ddot\gamma - m_s x_s\dot\gamma^2 - m_s g\sin\gamma \\
+0 &= J\ddot\gamma + m_s(h_s + r_c\cos\gamma)\,\ddot x_s
+  - \big[m_f h_f r_c\sin\gamma + m_s r_c(h_s\sin\gamma + x_s\cos\gamma)\big]\dot\gamma^2 \\
+  &\quad + 2m_s(x_s - r_c\sin\gamma)\,\dot x_s\dot\gamma
+  - m_f g h_f\sin\gamma - m_s g(h_s\sin\gamma + x_s\cos\gamma)
+\end{aligned}
+```
+
 ## Hardware
 
 Both boards are 4-layer. Every copper layer below is plotted from the top and
