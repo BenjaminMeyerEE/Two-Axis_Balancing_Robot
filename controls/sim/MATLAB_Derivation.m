@@ -7,7 +7,7 @@ IB = 0.009;
 Iw = 1.463e-4;
 g = 9.81;
 Ts = 1e-3;
-c = 1; % controller aggressiveness constant
+c = 75; % controller aggressiveness constant
 
 % Max wheel torque comes from the plant model: motor constant times the VESC current limit
 load_system('robot_plant');
@@ -45,27 +45,8 @@ R = c*R;
 % LQR
 [K, S, P] = lqr(A, Bx, Q, R);
 
-%% Run Sim
-% Run settings stay below this line. The model reruns everything above it each time a
-% simulation starts
-K
-P
-
-forceStart = 1;     % N
-forceEnd = 8;       % N
-forceStep = 1;      % N
-pushDuration = 1;   % s
-runTime = 8;        % s
-
-pushForce = forceStart:forceStep:forceEnd;
-dataTable = pushSweep(K, tMax, pushForce, pushDuration, runTime)
-
-%% Variable Sweep (optional)
-% Redesigns the LQR for each value of one variable above and finds the biggest push it survives
-runVariableSweep = false;
-sweepName = "dMax";
-sweepValues = [0.07 0.10 0.15];
-
-if runVariableSweep
-    [sweepTable, sweepRuns] = variableSweep(sweepName, sweepValues, tMax, pushForce, pushDuration, runTime)
-end
+%% Estimator
+wc = 1;
+alpha = exp(-wc*Ts);
+taub = 10;
+ki = wc/taub;
